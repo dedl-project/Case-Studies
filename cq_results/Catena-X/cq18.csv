@@ -1,0 +1,11 @@
+O,T,P,dependent
+cofinity-x,bpn-discovery,cx_find_manufacturer,oem-business-app
+cofinity-x,central-idp,cx_find_manufacturer,oem-business-app
+cofinity-x,discovery-finder,cx_find_manufacturer,oem-business-app
+oem4711,oem-edc-controlplane,cx_negotiate_access,
+supplier0815,supplier-dtr,cx_offer_part_type_twin,
+supplier0815,supplier-edc-controlplane,cx_set_up_contract_offers,oem-edc-controlplane
+supplier0815,supplier-edc-dataplane,cx_fetch_submodel,oem-business-app
+supplier0815,supplier-edc-dataplane,cx_look_up_twin,oem-business-app
+supplier0815,supplier-idp,cx_offer_part_type_twin,
+supplier0815,supplier-submodel-service,cx_offer_part_type_twin,

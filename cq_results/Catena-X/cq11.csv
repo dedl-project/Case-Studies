@@ -1,0 +1,11 @@
+P,O,T
+cx_fetch_submodel,supplier0815,supplier-edc-dataplane
+cx_find_manufacturer,cofinity-x,bpn-discovery
+cx_find_manufacturer,cofinity-x,central-idp
+cx_find_manufacturer,cofinity-x,discovery-finder
+cx_look_up_twin,supplier0815,supplier-edc-dataplane
+cx_negotiate_access,oem4711,oem-edc-controlplane
+cx_offer_part_type_twin,supplier0815,supplier-dtr
+cx_offer_part_type_twin,supplier0815,supplier-idp
+cx_offer_part_type_twin,supplier0815,supplier-submodel-service
+cx_set_up_contract_offers,supplier0815,supplier-edc-controlplane

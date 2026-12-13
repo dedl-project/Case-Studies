@@ -1,0 +1,16 @@
+E,T,O
+S3I_4711,aas-config-api,org4711
+S3I_4711,aas-env,org4711
+S3I_4711,aas-keycloak,org4711
+S3I_4711,aas-rabbitmq,org4711
+S3I_4711,aas-registry,org4711
+S3I_4711,fuseki,org4711
+S3I_4711,manager-backend,org4711
+S3I_4711,manager-frontend,org4711
+S3I_4711,mongo,org4711
+S3I_4711,mqtt,org4711
+S3I_4711,oauthproxy,org4711
+S3I_4711,opa,org4711
+S3I_4711,pep,org4711
+S3I_4711,postbox,org4711
+S3I_4711,postgres,org4711

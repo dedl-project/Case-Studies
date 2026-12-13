@@ -1,0 +1,13 @@
+P,role,X
+s3i_authorize_message,called,aas-env
+s3i_authorize_message,called,aas-keycloak
+s3i_authorize_message,called,opa
+s3i_authorize_message,candidate technical element,pep
+s3i_signup_process,called,aas-config-api
+s3i_signup_process,called,aas-keycloak
+s3i_signup_process,candidate technical element,manager-backend
+s3i_signup_process,candidate technical element,manager-frontend
+s3i_store_authorization_submodel,called,aas-config-api
+s3i_store_authorization_submodel,called,aas-env
+s3i_store_authorization_submodel,candidate technical element,manager-backend
+s3i_store_authorization_submodel,candidate technical element,manager-frontend

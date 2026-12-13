@@ -1,0 +1,16 @@
+T,image
+aas-config-api,registry.git.rwth-aachen.de/co2for-it/s3i/config_api:latest
+aas-env,eclipsebasyx/aas-environment:2.0.0-milestone-04
+aas-keycloak,registry.git.rwth-aachen.de/co2for-it/s3i/s3i-server-sdk/keycloak-custom:26.4.7
+aas-rabbitmq,rabbitmq:3.13
+aas-registry,eclipsebasyx/aas-registry-log-mongodb:2.0.0-milestone-04
+fuseki,stain/jena-fuseki:latest
+manager-backend,registry.git.rwth-aachen.de/co2for-it/s3i/s3i-manager/backend:latest
+manager-frontend,registry.git.rwth-aachen.de/co2for-it/s3i/s3i-manager/frontend:latest
+mongo,mongo:5.0.10
+mqtt,eclipse-mosquitto:2.0.15
+oauthproxy,registry.git.rwth-aachen.de/co2for-it/s3i/oauth_proxy/config
+opa,openpolicyagent/opa:latest
+pep,registry.git.rwth-aachen.de/co2for-it/s3i/authorization_framework/pep:latest
+postbox,registry.git.rwth-aachen.de/co2for-it/s3i/postbox_api:latest
+postgres,postgres:17

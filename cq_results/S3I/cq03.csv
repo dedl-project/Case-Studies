@@ -1,0 +1,14 @@
+T,EP,method,path
+aas-config-api,aas-config-organizations-create,POST,/organizations
+aas-config-api,aas-config-persons-create,POST,/persons
+aas-config-api,aas-config-persons-default-hmi-add,PUT,/persons/{person_dt_id}/default_hmi/{hmi_id}
+aas-config-api,aas-config-things-create,POST,/things
+aas-config-api,aas-config-broker-message-queue-create,POST,/things/{thing_id}/broker
+aas-config-api,aas-config-broker-event-queue-create,POST,/things/{thing_id}/broker/event
+aas-config-api,aas-config-broker-event-topic-add,PUT,/things/{thing_id}/broker/event/{topic}
+aas-config-api,aas-config-things-submodel-create,POST,/things/{thing_id}/submodel
+aas-env,aas-env-submodel-update,PUT,/submodels/{submodelIdentifier}
+aas-env,aas-env-submodel-get,GET,/submodels/{submodelIdentifier}
+aas-keycloak,keycloak-certs-endpoint,GET,/realms/{realm}/protocol/openid-connect/certs
+aas-keycloak,keycloak-token-endpoint,POST,/realms/{realm}/protocol/openid-connect/token
+opa,opa-authz-decision,POST,/v1/data/s3i/authz/allow

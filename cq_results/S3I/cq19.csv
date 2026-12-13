@@ -1,0 +1,16 @@
+kind,X
+endpoint,aas-config-broker-event-queue-create
+endpoint,aas-config-broker-event-topic-add
+endpoint,aas-config-broker-message-queue-create
+endpoint,aas-config-organizations-create
+technical element,aas-rabbitmq
+technical element,aas-registry
+technical element,fuseki
+technical element,manager-backend
+technical element,manager-frontend
+technical element,mongo
+technical element,mqtt
+technical element,oauthproxy
+technical element,pep
+technical element,postbox
+technical element,postgres

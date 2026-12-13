@@ -1,0 +1,5 @@
+T,image
+oem-edc-controlplane,tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0
+supplier-dtr,tractusx/sldt-digital-twin-registry:0.13.0
+supplier-edc-controlplane,tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0
+supplier-edc-dataplane,tractusx/edc-dataplane-hashicorp-vault:0.13.0

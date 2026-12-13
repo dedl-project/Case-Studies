@@ -1,0 +1,19 @@
+EP,ST,field,D
+bpn-discovery-search,search_bpn,value,manufacturer_bpn
+central-idp-token,get_central_token,access_token,central_access_token
+oem-edc-catalog-request,request_catalog,@id,offered_asset_id
+oem-edc-catalog-request,request_catalog,hasPolicy,contract_offer
+oem-edc-catalog-request,request_catalog,participantId,offer_assigner
+oem-edc-connector-discovery,discover_connector,edc:counterPartyAddress,counter_party_address
+oem-edc-connector-discovery,discover_connector,edc:counterPartyId,counter_party_id
+oem-edc-connector-discovery,discover_connector,edc:protocol,dsp_protocol
+oem-edc-edr-data-address,get_edr_data_address,authorization,edr_token
+oem-edc-edr-data-address,get_edr_data_address,endpoint,edr_endpoint
+oem-edc-edr-negotiation,initiate_edr_negotiation,@id,negotiation_id
+oem-edc-edrs-query,query_edr,transferProcessId,edr_transfer_process_id
+supplier-dataplane-lookup-shells,look_up_shell,(whole body),aas_id
+supplier-dataplane-shell-descriptor-get,get_shell_descriptor,href,submodel_href
+supplier-dataplane-shell-descriptor-get,get_shell_descriptor,id,submodel_id
+supplier-dataplane-shell-descriptor-get,get_shell_descriptor,subprotocolBody,submodel_subprotocol_body
+supplier-dataplane-submodel-value-get,get_submodel_value,(whole body),part_type_information
+supplier-idp-token,get_supplier_token,access_token,access_token

@@ -1,0 +1,8 @@
+E,P
+catena-x,cx_fetch_submodel
+catena-x,cx_find_manufacturer
+catena-x,cx_look_up_twin
+catena-x,cx_negotiate_access
+catena-x,cx_offer_part_type_twin
+catena-x,cx_onboarding
+catena-x,cx_set_up_contract_offers

@@ -1,0 +1,3 @@
+EP,field,encoding
+supplier-dataplane-shell-descriptor-get,aasIdentifier,Base64Url
+supplier-dtr-submodel-descriptor-create,aasIdentifier,Base64Url

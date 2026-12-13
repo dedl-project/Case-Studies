@@ -1,0 +1,3 @@
+EP,field,encoding
+aas-env-submodel-get,submodelIdentifier,Base64Url
+aas-env-submodel-update,submodelIdentifier,Base64Url

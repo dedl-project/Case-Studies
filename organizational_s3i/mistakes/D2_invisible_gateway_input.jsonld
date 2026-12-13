@@ -1,0 +1,3654 @@
+{
+  "@context": {
+    "@base": "https://github.com/dedl-project/Case-Studies/organizational-s3i/",
+    "schema": "https://schema.org/",
+    "dedl": "https://w3id.org/dedl#",
+    "BBO": "https://www.irit.fr/recherches/MELODI/ontologies/BBO#",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "jsonschema": "https://www.w3.org/2019/wot/json-schema#",
+    "hctl": "https://www.w3.org/2019/wot/hypermedia#"
+  },
+  "@graph": [
+    {
+      "@id": "S3I_4711",
+      "schema:name": "S³I Organization 4711",
+      "schema:description": "Organization 4711's Smart Systems Service Infrastructure",
+      "@type": "dedl:DataEcosystem",
+      "dedl:operator": [
+        {
+          "@id": "org4711"
+        }
+      ],
+      "dedl:participant": [
+        {
+          "@id": "org4711"
+        }
+      ],
+      "dedl:process": [
+        {
+          "@id": "s3i_signup_process"
+        },
+        {
+          "@id": "s3i_connect_infrastructure"
+        },
+        {
+          "@id": "s3i_find_data"
+        },
+        {
+          "@id": "s3i_share_data"
+        },
+        {
+          "@id": "s3i_store_authorization_submodel"
+        },
+        {
+          "@id": "s3i_authorize_message"
+        }
+      ],
+      "dedl:technicalDataEcosystemElement": [
+        {
+          "@id": "aas-config-api"
+        },
+        {
+          "@id": "aas-env"
+        },
+        {
+          "@id": "aas-keycloak"
+        },
+        {
+          "@id": "aas-rabbitmq"
+        },
+        {
+          "@id": "aas-registry"
+        },
+        {
+          "@id": "fuseki"
+        },
+        {
+          "@id": "manager-backend"
+        },
+        {
+          "@id": "manager-frontend"
+        },
+        {
+          "@id": "mongo"
+        },
+        {
+          "@id": "mqtt"
+        },
+        {
+          "@id": "oauthproxy"
+        },
+        {
+          "@id": "opa"
+        },
+        {
+          "@id": "pep"
+        },
+        {
+          "@id": "postbox"
+        },
+        {
+          "@id": "postgres"
+        }
+      ]
+    },
+    {
+      "@id": "org4711",
+      "schema:name": "Organization 4711",
+      "schema:description": "Organization operating and participating in its own S³I instance.",
+      "@type": "dedl:Organization",
+      "dedl:inDataEcosystem": {
+        "@id": "S3I_4711"
+      },
+      "dedl:operates": [
+        {
+          "@id": "aas-config-api"
+        },
+        {
+          "@id": "aas-env"
+        },
+        {
+          "@id": "aas-keycloak"
+        },
+        {
+          "@id": "aas-rabbitmq"
+        },
+        {
+          "@id": "aas-registry"
+        },
+        {
+          "@id": "fuseki"
+        },
+        {
+          "@id": "manager-backend"
+        },
+        {
+          "@id": "manager-frontend"
+        },
+        {
+          "@id": "mongo"
+        },
+        {
+          "@id": "mqtt"
+        },
+        {
+          "@id": "oauthproxy"
+        },
+        {
+          "@id": "opa"
+        },
+        {
+          "@id": "pep"
+        },
+        {
+          "@id": "postbox"
+        },
+        {
+          "@id": "postgres"
+        }
+      ]
+    },
+    {
+      "@id": "aas-config-api",
+      "schema:name": "Config API",
+      "schema:description": "REST API for managing and retrieving configuration settings in the S³I ecosystem.",
+      "@type": [
+        "dedl:API"
+      ],
+      "schema:softwareVersion": "3.0",
+      "dedl:containerImage": "registry.git.rwth-aachen.de/co2for-it/s3i/config_api:latest",
+      "dcat:endpointURL": "https://config.org4711.s3i.org4711-services.de",
+      "schema:documentation": "https://config.org4711.s3i.org4711-services.de/apidoc",
+      "dedl:status": {
+        "@id": "dedl:ACTIVE"
+      },
+      "dedl:dependsOn": [
+        {
+          "@id": "aas-env"
+        },
+        {
+          "@id": "aas-keycloak"
+        },
+        {
+          "@id": "aas-rabbitmq"
+        },
+        {
+          "@id": "aas-registry"
+        }
+      ],
+      "dedl:endpoint": [
+        {
+          "@id": "aas-config-persons-create"
+        },
+        {
+          "@id": "aas-config-persons-default-hmi-add"
+        },
+        {
+          "@id": "aas-config-things-create"
+        },
+        {
+          "@id": "aas-config-things-submodel-create"
+        },
+        {
+          "@id": "aas-config-organizations-create"
+        },
+        {
+          "@id": "aas-config-broker-message-queue-create"
+        },
+        {
+          "@id": "aas-config-broker-event-queue-create"
+        },
+        {
+          "@id": "aas-config-broker-event-topic-add"
+        }
+      ],
+      "dedl:inDataEcosystem": {
+        "@id": "S3I_4711"
+      },
+      "dedl:operatedBy": {
+        "@id": "org4711",
+        "_comment": "Technical operator: deploys, runs and maintains the running instance (cf. ids:maintainer). The hosting or cloud provider underneath is not meant."
+      }
+    },
+    {
+      "@id": "aas-config-persons-create",
+      "@type": "dedl:Endpoint",
+      "schema:name": "Create Person Endpoint",
+      "schema:description": "Endpoint for creating a new Person in the S³I ecosystem.",
+      "dedl:exposedBy": {
+        "@id": "aas-config-api"
+      },
+      "dedl:path": "/persons",
+      "schema:httpMethod": "POST",
+      "dedl:authenticationRequired": false,
+      "dedl:requestHttpBodySchema": {
+        "@id": "schema_create_person_request"
+      },
+      "hctl:forContentType": "application/json",
+      "dedl:httpResponse": [
+        {
+          "@id": "response_create_person_201"
+        },
+        {
+          "@id": "response_create_person_422"
+        },
+        {
+          "@id": "response_create_person_500"
+        }
+      ]
+    },
+    {
+      "@id": "aas-config-persons-default-hmi-add",
+      "@type": "dedl:Endpoint",
+      "schema:name": "Add Default HMI to Person Endpoint",
+      "schema:description": "Endpoint for adding a default HMI to a Person in the S³I ecosystem.",
+      "dedl:exposedBy": {
+        "@id": "aas-config-api"
+      },
+      "dedl:path": "/persons/{person_dt_id}/default_hmi/{hmi_id}",
+      "schema:httpMethod": "PUT",
+      "dedl:authenticationRequired": true,
+      "dedl:authenticationProtocol": {
+        "@id": "dedl:OIDC"
+      },
+      "dedl:authenticationScheme": {
+        "@id": "dedl:Bearer"
+      },
+      "dedl:httpParameter": [
+        {
+          "@id": "param_authorization"
+        },
+        {
+          "@id": "param_person_dt_id"
+        },
+        {
+          "@id": "param_hmi_id"
+        }
+      ],
+      "dedl:httpResponse": [
+        {
+          "@id": "response_link_hmi_201"
+        },
+        {
+          "@id": "response_link_hmi_401"
+        },
+        {
+          "@id": "response_link_hmi_404"
+        },
+        {
+          "@id": "response_link_hmi_500"
+        }
+      ]
+    },
+    {
+      "@id": "response_link_hmi_201",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "201: Default HMI set successfully. No response body.",
+      "dedl:statusCode": 201
+    },
+    {
+      "@id": "response_link_hmi_401",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "401: Authentication error (missing or invalid token).",
+      "dedl:statusCode": 401
+    },
+    {
+      "@id": "response_link_hmi_404",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "404: Person or HMI not found.",
+      "dedl:statusCode": 404
+    },
+    {
+      "@id": "response_link_hmi_500",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "500: Internal server error.",
+      "dedl:statusCode": 500
+    },
+    {
+      "@id": "aas-config-things-create",
+      "@type": "dedl:Endpoint",
+      "schema:name": "Create Thing Endpoint",
+      "schema:description": "Endpoint for creating a new Thing in the S³I ecosystem.",
+      "dedl:exposedBy": {
+        "@id": "aas-config-api"
+      },
+      "dedl:path": "/things",
+      "schema:httpMethod": "POST",
+      "dedl:authenticationRequired": true,
+      "dedl:authenticationProtocol": {
+        "@id": "dedl:OIDC"
+      },
+      "dedl:authenticationScheme": {
+        "@id": "dedl:Bearer"
+      },
+      "dedl:httpParameter": [
+        {
+          "@id": "param_authorization"
+        }
+      ],
+      "dedl:requestHttpBodySchema": {
+        "@id": "schema_create_thing_request"
+      },
+      "hctl:forContentType": "application/json",
+      "dedl:httpResponse": [
+        {
+          "@id": "response_create_thing_201"
+        },
+        {
+          "@id": "response_create_thing_401"
+        },
+        {
+          "@id": "response_create_thing_422"
+        },
+        {
+          "@id": "response_create_thing_500"
+        }
+      ]
+    },
+    {
+      "@id": "schema_create_thing_request",
+      "@type": "jsonschema:ObjectSchema",
+      "schema:description": "Request body of POST /things. All fields are optional: type and href carry server-side defaults, the remaining fields may be omitted.",
+      "jsonschema:properties": [
+        {
+          "@id": "prop_thing_type"
+        },
+        {
+          "@id": "prop_thing_name"
+        },
+        {
+          "@id": "prop_thing_id"
+        },
+        {
+          "@id": "prop_thing_description"
+        },
+        {
+          "@id": "prop_href"
+        }
+      ]
+    },
+    {
+      "@id": "prop_thing_type",
+      "@type": "jsonschema:StringSchema",
+      "jsonschema:propertyName": "type",
+      "schema:description": "Type of thing to create. Defaults to Component.",
+      "jsonschema:enum": [
+        "Component",
+        "HMI",
+        "Service"
+      ]
+    },
+    {
+      "@id": "prop_thing_name",
+      "@type": "jsonschema:StringSchema",
+      "jsonschema:propertyName": "name",
+      "schema:description": "Display name of the thing.",
+      "jsonschema:minLength": 1,
+      "jsonschema:maxLength": 100
+    },
+    {
+      "@id": "prop_thing_id",
+      "@type": "jsonschema:StringSchema",
+      "jsonschema:propertyName": "id",
+      "schema:description": "Custom URN ID; auto-generated if not provided.",
+      "jsonschema:pattern": "^urn:s3i:shell:uuid:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    {
+      "@id": "prop_thing_description",
+      "@type": "jsonschema:StringSchema",
+      "jsonschema:propertyName": "description",
+      "schema:description": "Description of the thing."
+    },
+    {
+      "@id": "response_create_thing_201",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "201: Thing created.",
+      "dedl:statusCode": 201,
+      "dedl:responseHttpBodySchema": {
+        "@id": "schema_create_thing_response"
+      }
+    },
+    {
+      "@id": "response_create_thing_401",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "401: Authentication error (missing or invalid token).",
+      "dedl:statusCode": 401
+    },
+    {
+      "@id": "response_create_thing_422",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "422: Validation error (invalid type, name too long, invalid ID format).",
+      "dedl:statusCode": 422
+    },
+    {
+      "@id": "response_create_thing_500",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "500: Internal server error.",
+      "dedl:statusCode": 500
+    },
+    {
+      "@id": "schema_create_thing_response",
+      "@type": "jsonschema:ObjectSchema",
+      "jsonschema:properties": [
+        {
+          "@id": "prop_thing_identity_identifier"
+        },
+        {
+          "@id": "prop_thing_identity_secret"
+        }
+      ]
+    },
+    {
+      "@id": "aas-config-things-submodel-create",
+      "@type": "dedl:Endpoint",
+      "schema:name": "Create Submodel for Thing Endpoint",
+      "schema:description": "Endpoint for creating a new Submodel for a Thing in the S³I ecosystem.",
+      "dedl:exposedBy": {
+        "@id": "aas-config-api"
+      },
+      "dedl:path": "/things/{thing_id}/submodel",
+      "schema:httpMethod": "POST",
+      "dedl:authenticationRequired": true,
+      "dedl:authenticationProtocol": {
+        "@id": "dedl:OIDC"
+      },
+      "dedl:authenticationScheme": {
+        "@id": "dedl:Bearer"
+      },
+      "dedl:requestHttpBodySchema": {
+        "@id": "schema_create_submodel_request"
+      },
+      "hctl:forContentType": "application/json",
+      "dedl:httpParameter": [
+        {
+          "@id": "param_authorization"
+        },
+        {
+          "@id": "param_thing_id"
+        }
+      ],
+      "dedl:httpResponse": [
+        {
+          "@id": "response_create_submodel_201"
+        },
+        {
+          "@id": "response_create_submodel_401"
+        },
+        {
+          "@id": "response_create_submodel_404"
+        },
+        {
+          "@id": "response_create_submodel_409"
+        },
+        {
+          "@id": "response_create_submodel_422"
+        },
+        {
+          "@id": "response_create_submodel_500"
+        }
+      ]
+    },
+    {
+      "@id": "prop_submodel_id_short",
+      "@type": "jsonschema:StringSchema",
+      "schema:description": "Short ID of the submodel, 1-128 chars.",
+      "jsonschema:propertyName": "id_short",
+      "jsonschema:minLength": 1,
+      "jsonschema:maxLength": 128
+    },
+    {
+      "@id": "prop_submodel_description",
+      "@type": "jsonschema:StringSchema",
+      "schema:description": "Description of the submodel.",
+      "jsonschema:propertyName": "description"
+    },
+    {
+      "@id": "prop_submodel_href",
+      "@type": "jsonschema:StringSchema",
+      "schema:description": "URL pointing to the submodel storage; defaults to the S³I Repository URL.",
+      "jsonschema:propertyName": "href"
+    },
+    {
+      "@id": "schema_create_submodel_request",
+      "@type": "jsonschema:ObjectSchema",
+      "schema:description": "Request body of the Config API endpoint that registers a submodel.",
+      "jsonschema:properties": [
+        {
+          "@id": "prop_submodel_id_short"
+        },
+        {
+          "@id": "prop_submodel_description"
+        },
+        {
+          "@id": "prop_submodel_href"
+        }
+      ],
+      "jsonschema:required": [
+        {
+          "@id": "prop_submodel_id_short"
+        }
+      ]
+    },
+    {
+      "@id": "response_create_submodel_201",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "201: Submodel created.",
+      "dedl:statusCode": 201
+    },
+    {
+      "@id": "response_create_submodel_401",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "401: Authentication error (missing or invalid token).",
+      "dedl:statusCode": 401
+    },
+    {
+      "@id": "response_create_submodel_404",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "404: Thing not found.",
+      "dedl:statusCode": 404
+    },
+    {
+      "@id": "response_create_submodel_409",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "409: Submodel with same id_short already exists or id_short is reserved.",
+      "dedl:statusCode": 409
+    },
+    {
+      "@id": "response_create_submodel_422",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "422: Validation error (empty id_short).",
+      "dedl:statusCode": 422
+    },
+    {
+      "@id": "response_create_submodel_500",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "500: Internal server error.",
+      "dedl:statusCode": 500
+    },
+    {
+      "@id": "aas-config-organizations-create",
+      "@type": "dedl:Endpoint",
+      "schema:name": "Create Organization Endpoint",
+      "schema:description": "Endpoint for creating a new Organization in the S³I ecosystem.",
+      "dedl:exposedBy": {
+        "@id": "aas-config-api"
+      },
+      "dedl:path": "/organizations",
+      "schema:httpMethod": "POST",
+      "dedl:authenticationRequired": true,
+      "dedl:authenticationProtocol": {
+        "@id": "dedl:OIDC"
+      },
+      "dedl:authenticationScheme": {
+        "@id": "dedl:Bearer"
+      },
+      "dedl:httpParameter": [
+        {
+          "@id": "param_authorization"
+        }
+      ],
+      "dedl:httpResponse": [
+        {
+          "@id": "response_create_org_201"
+        },
+        {
+          "@id": "response_create_org_400"
+        },
+        {
+          "@id": "response_create_org_401"
+        },
+        {
+          "@id": "response_create_org_404"
+        },
+        {
+          "@id": "response_create_org_422"
+        },
+        {
+          "@id": "response_create_org_500"
+        }
+      ]
+    },
+    {
+      "@id": "response_create_org_201",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "201: Organization created.",
+      "dedl:statusCode": 201
+    },
+    {
+      "@id": "response_create_org_400",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "400: Creator user does not have a digital twin.",
+      "dedl:statusCode": 400
+    },
+    {
+      "@id": "response_create_org_401",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "401: Authentication error (missing or invalid token).",
+      "dedl:statusCode": 401
+    },
+    {
+      "@id": "response_create_org_404",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "404: Creator user not found.",
+      "dedl:statusCode": 404
+    },
+    {
+      "@id": "response_create_org_422",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "422: Validation error (missing name, empty domains, name too long).",
+      "dedl:statusCode": 422
+    },
+    {
+      "@id": "response_create_org_500",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "500: Internal server error.",
+      "dedl:statusCode": 500
+    },
+    {
+      "@id": "aas-config-broker-message-queue-create",
+      "@type": "dedl:Endpoint",
+      "schema:name": "Create Message Queue for Thing Endpoint",
+      "schema:description": "Endpoint for creating a new Message Queue for a Thing in the S³I ecosystem.",
+      "dedl:exposedBy": {
+        "@id": "aas-config-api"
+      },
+      "dedl:path": "/things/{thing_id}/broker",
+      "schema:httpMethod": "POST",
+      "dedl:authenticationRequired": true,
+      "dedl:authenticationProtocol": {
+        "@id": "dedl:OIDC"
+      },
+      "dedl:authenticationScheme": {
+        "@id": "dedl:Bearer"
+      },
+      "dedl:httpParameter": [
+        {
+          "@id": "param_authorization"
+        },
+        {
+          "@id": "param_thing_id"
+        }
+      ],
+      "dedl:httpResponse": [
+        {
+          "@id": "response_create_message_queue_201"
+        },
+        {
+          "@id": "response_create_message_queue_401"
+        },
+        {
+          "@id": "response_create_message_queue_404"
+        },
+        {
+          "@id": "response_create_message_queue_500"
+        }
+      ]
+    },
+    {
+      "@id": "response_create_message_queue_201",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "201: Message queue created.",
+      "dedl:statusCode": 201
+    },
+    {
+      "@id": "response_create_message_queue_401",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "401: Authentication error (missing or invalid token).",
+      "dedl:statusCode": 401
+    },
+    {
+      "@id": "response_create_message_queue_404",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "404: Thing not found.",
+      "dedl:statusCode": 404
+    },
+    {
+      "@id": "response_create_message_queue_500",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "500: Internal server error (broker failure).",
+      "dedl:statusCode": 500
+    },
+    {
+      "@id": "aas-config-broker-event-queue-create",
+      "@type": "dedl:Endpoint",
+      "schema:name": "Create Event Queue for Thing Endpoint",
+      "schema:description": "Endpoint for creating a new Event Queue for a Thing in the S³I ecosystem.",
+      "dedl:exposedBy": {
+        "@id": "aas-config-api"
+      },
+      "dedl:path": "/things/{thing_id}/broker/event",
+      "schema:httpMethod": "POST",
+      "dedl:authenticationRequired": true,
+      "dedl:authenticationProtocol": {
+        "@id": "dedl:OIDC"
+      },
+      "dedl:authenticationScheme": {
+        "@id": "dedl:Bearer"
+      },
+      "dedl:httpParameter": [
+        {
+          "@id": "param_authorization"
+        },
+        {
+          "@id": "param_thing_id"
+        }
+      ],
+      "dedl:httpResponse": [
+        {
+          "@id": "response_create_event_queue_201"
+        },
+        {
+          "@id": "response_create_event_queue_401"
+        },
+        {
+          "@id": "response_create_event_queue_404"
+        },
+        {
+          "@id": "response_create_event_queue_422"
+        },
+        {
+          "@id": "response_create_event_queue_500"
+        }
+      ]
+    },
+    {
+      "@id": "response_create_event_queue_201",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "201: Event queue created.",
+      "dedl:statusCode": 201
+    },
+    {
+      "@id": "response_create_event_queue_401",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "401: Authentication error (missing or invalid token).",
+      "dedl:statusCode": 401
+    },
+    {
+      "@id": "response_create_event_queue_404",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "404: Thing not found.",
+      "dedl:statusCode": 404
+    },
+    {
+      "@id": "response_create_event_queue_422",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "422: Validation error (invalid topic format, queue_length, or ttl).",
+      "dedl:statusCode": 422
+    },
+    {
+      "@id": "response_create_event_queue_500",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "500: Internal server error (broker failure).",
+      "dedl:statusCode": 500
+    },
+    {
+      "@id": "aas-config-broker-event-topic-add",
+      "@type": "dedl:Endpoint",
+      "schema:name": "Add Event Topic to a Thing's Event Queue Endpoint",
+      "schema:description": "Endpoint for adding a new Event Topic to a Thing's Event Queue in the S³I ecosystem.",
+      "dedl:exposedBy": {
+        "@id": "aas-config-api"
+      },
+      "dedl:path": "/things/{thing_id}/broker/event/{topic}",
+      "schema:httpMethod": "PUT",
+      "dedl:authenticationRequired": true,
+      "dedl:authenticationProtocol": {
+        "@id": "dedl:OIDC"
+      },
+      "dedl:authenticationScheme": {
+        "@id": "dedl:Bearer"
+      },
+      "dedl:httpParameter": [
+        {
+          "@id": "param_authorization"
+        },
+        {
+          "@id": "param_thing_id"
+        },
+        {
+          "@id": "param_topic"
+        }
+      ],
+      "dedl:httpResponse": [
+        {
+          "@id": "response_add_event_topic_201"
+        },
+        {
+          "@id": "response_add_event_topic_401"
+        },
+        {
+          "@id": "response_add_event_topic_404"
+        },
+        {
+          "@id": "response_add_event_topic_500"
+        }
+      ]
+    },
+    {
+      "@id": "response_add_event_topic_201",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "201: Topic subscription added.",
+      "dedl:statusCode": 201
+    },
+    {
+      "@id": "response_add_event_topic_401",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "401: Authentication error (missing or invalid token).",
+      "dedl:statusCode": 401
+    },
+    {
+      "@id": "response_add_event_topic_404",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "404: Thing or event queue not found.",
+      "dedl:statusCode": 404
+    },
+    {
+      "@id": "response_add_event_topic_500",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "500: Internal server error (broker failure).",
+      "dedl:statusCode": 500
+    },
+    {
+      "@id": "schema_create_person_request",
+      "@type": "jsonschema:ObjectSchema",
+      "jsonschema:properties": [
+        {
+          "@id": "prop_username"
+        },
+        {
+          "@id": "prop_password"
+        },
+        {
+          "@id": "prop_firstname"
+        },
+        {
+          "@id": "prop_lastname"
+        },
+        {
+          "@id": "prop_email"
+        },
+        {
+          "@id": "prop_defaultHMIId"
+        },
+        {
+          "@id": "prop_description"
+        },
+        {
+          "@id": "prop_href"
+        }
+      ],
+      "jsonschema:required": [
+        {
+          "@id": "prop_username"
+        },
+        {
+          "@id": "prop_email"
+        },
+        {
+          "@id": "prop_password"
+        },
+        {
+          "@id": "prop_firstname"
+        },
+        {
+          "@id": "prop_lastname"
+        }
+      ]
+    },
+    {
+      "@id": "prop_username",
+      "@type": "jsonschema:StringSchema",
+      "schema:description": "Unique username, 3-50 chars, lowercase alphanumeric with ._-",
+      "jsonschema:propertyName": "username",
+      "jsonschema:minLength": 3,
+      "jsonschema:maxLength": 50
+    },
+    {
+      "@id": "prop_email",
+      "@type": "jsonschema:StringSchema",
+      "schema:description": "Valid email address",
+      "jsonschema:propertyName": "email",
+      "jsonschema:format": "email"
+    },
+    {
+      "@id": "prop_firstname",
+      "@type": "jsonschema:StringSchema",
+      "schema:description": "Users's first name",
+      "jsonschema:propertyName": "firstName",
+      "jsonschema:minLength": 1,
+      "jsonschema:maxLength": 100
+    },
+    {
+      "@id": "prop_lastname",
+      "@type": "jsonschema:StringSchema",
+      "schema:description": "Users's last name",
+      "jsonschema:propertyName": "lastName",
+      "jsonschema:minLength": 1,
+      "jsonschema:maxLength": 100
+    },
+    {
+      "@id": "prop_password",
+      "@type": "jsonschema:StringSchema",
+      "schema:description": "Min 8 chars with uppercase, lowercase, and digit",
+      "jsonschema:propertyName": "password",
+      "jsonschema:minLength": 8,
+      "jsonschema:pattern": "(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)"
+    },
+    {
+      "@id": "prop_defaultHMIId",
+      "@type": "jsonschema:StringSchema",
+      "schema:description": "URN of default HMI (urn:s3i:shell:uuid:...)",
+      "jsonschema:propertyName": "defaultHMIId"
+    },
+    {
+      "@id": "prop_description",
+      "@type": "jsonschema:StringSchema",
+      "schema:description": "User description",
+      "jsonschema:propertyName": "description",
+      "jsonschema:maxLength": 500
+    },
+    {
+      "@id": "prop_href",
+      "@type": "jsonschema:StringSchema",
+      "schema:description": "URL pointing to the shell storage (defaults to S3I Repository URL)",
+      "jsonschema:propertyName": "href"
+    },
+    {
+      "@id": "param_realm",
+      "@type": "dedl:HttpParameter",
+      "dedl:parameterName": "realm",
+      "dedl:httpLocation": {
+        "@id": "dedl:Path"
+      }
+    },
+    {
+      "@id": "param_authorization",
+      "@type": "dedl:HttpParameter",
+      "dedl:parameterName": "Authorization",
+      "dedl:httpLocation": {
+        "@id": "dedl:Header"
+      }
+    },
+    {
+      "@id": "param_thing_id",
+      "@type": "dedl:HttpParameter",
+      "dedl:parameterName": "thing_id",
+      "dedl:httpLocation": {
+        "@id": "dedl:Path"
+      }
+    },
+    {
+      "@id": "param_topic",
+      "@type": "dedl:HttpParameter",
+      "dedl:parameterName": "topic",
+      "dedl:httpLocation": {
+        "@id": "dedl:Path"
+      }
+    },
+    {
+      "@id": "param_person_dt_id",
+      "@type": "dedl:HttpParameter",
+      "dedl:parameterName": "person_dt_id",
+      "dedl:httpLocation": {
+        "@id": "dedl:Path"
+      }
+    },
+    {
+      "@id": "param_hmi_id",
+      "@type": "dedl:HttpParameter",
+      "dedl:parameterName": "hmi_id",
+      "dedl:httpLocation": {
+        "@id": "dedl:Path"
+      }
+    },
+    {
+      "@id": "schema_token_request",
+      "@type": "jsonschema:ObjectSchema",
+      "schema:description": "Request body of the Keycloak token endpoint for the Client Credentials Flow.",
+      "jsonschema:properties": [
+        {
+          "@id": "prop_grant_type"
+        },
+        {
+          "@id": "prop_client_id"
+        },
+        {
+          "@id": "prop_client_secret"
+        }
+      ],
+      "jsonschema:required": [
+        {
+          "@id": "prop_grant_type"
+        },
+        {
+          "@id": "prop_client_id"
+        },
+        {
+          "@id": "prop_client_secret"
+        }
+      ]
+    },
+    {
+      "@id": "prop_grant_type",
+      "@type": "jsonschema:StringSchema",
+      "jsonschema:propertyName": "grant_type",
+      "schema:description": "OAuth2 grant type, fixed to 'client_credentials' for this flow."
+    },
+    {
+      "@id": "prop_client_id",
+      "@type": "jsonschema:StringSchema",
+      "jsonschema:propertyName": "client_id",
+      "schema:description": "Identifier of the Thing acting as OAuth2 client."
+    },
+    {
+      "@id": "prop_client_secret",
+      "@type": "jsonschema:StringSchema",
+      "jsonschema:propertyName": "client_secret",
+      "schema:description": "Secret of the Thing acting as OAuth2 client."
+    },
+    {
+      "@id": "response_create_person_201",
+      "@type": "dedl:HttpResponse",
+      "dedl:statusCode": 201,
+      "dedl:responseHttpBodySchema": {
+        "@id": "schema_create_person_response"
+      }
+    },
+    {
+      "@id": "response_create_person_422",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "422: Validation error (invalid username, password, email format, etc.)",
+      "dedl:statusCode": 422
+    },
+    {
+      "@id": "response_create_person_500",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "500: Internal server error (IdP, Directory, or Repository failure)",
+      "dedl:statusCode": 500
+    },
+    {
+      "@id": "schema_create_person_response",
+      "@type": "jsonschema:ObjectSchema",
+      "jsonschema:properties": [
+        {
+          "@id": "prop_person_identity"
+        },
+        {
+          "@id": "prop_thing_identity"
+        }
+      ]
+    },
+    {
+      "@id": "prop_person_identity",
+      "@type": "jsonschema:ObjectSchema",
+      "jsonschema:propertyName": "personIdentity",
+      "jsonschema:properties": [
+        {
+          "@id": "prop_person_username"
+        }
+      ]
+    },
+    {
+      "@id": "prop_thing_identity",
+      "@type": "jsonschema:ObjectSchema",
+      "jsonschema:propertyName": "thingIdentity",
+      "jsonschema:properties": [
+        {
+          "@id": "prop_thing_identity_identifier"
+        },
+        {
+          "@id": "prop_thing_identity_secret"
+        }
+      ]
+    },
+    {
+      "@id": "prop_person_username",
+      "@type": "jsonschema:StringSchema",
+      "jsonschema:propertyName": "username",
+      "schema:description": "Unique identifier for the created Person in the S³I ecosystem."
+    },
+    {
+      "@id": "prop_thing_identity_identifier",
+      "@type": "jsonschema:StringSchema",
+      "jsonschema:propertyName": "identifier",
+      "schema:description": "Thing digital twin ID in URN format, representing the client ID in the OIDC context. Shared by the thingIdentity of the person response and the response of POST /things.",
+      "jsonschema:pattern": "^urn:s3i:shell:uuid:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    {
+      "@id": "prop_thing_identity_secret",
+      "@type": "jsonschema:StringSchema",
+      "jsonschema:propertyName": "secret",
+      "schema:description": "Thing client secret for OIDC authentication. Shared by the thingIdentity of the person response and the response of POST /things.",
+      "jsonschema:minLength": 1
+    },
+    {
+      "@id": "prop_access_token",
+      "@type": "jsonschema:StringSchema",
+      "jsonschema:propertyName": "access_token",
+      "schema:description": "Access token returned by the Keycloak token endpoint in the Client Credentials Flow."
+    },
+    {
+      "@id": "aas-env",
+      "schema:name": "AAS Repository",
+      "schema:description": "Asset Administration Shell Repository for storing and managing Things and their associated data in the S³I ecosystem.",
+      "@type": "dedl:API",
+      "dedl:containerImage": "eclipsebasyx/aas-environment:2.0.0-milestone-04",
+      "dedl:status": {
+        "@id": "dedl:ACTIVE"
+      },
+      "dedl:dependsOn": [
+        {
+          "@id": "aas-registry"
+        },
+        {
+          "@id": "mongo"
+        },
+        {
+          "@id": "mqtt"
+        }
+      ],
+      "dedl:endpoint": [
+        {
+          "@id": "aas-env-submodel-update"
+        },
+        {
+          "@id": "aas-env-submodel-get"
+        }
+      ],
+      "dedl:inDataEcosystem": {
+        "@id": "S3I_4711"
+      },
+      "dedl:operatedBy": {
+        "@id": "org4711"
+      }
+    },
+    {
+      "@id": "param_submodel_identifier",
+      "@type": "dedl:HttpParameter",
+      "dedl:parameterName": "submodelIdentifier",
+      "dedl:httpLocation": {
+        "@id": "dedl:Path"
+      },
+      "dedl:valueEncoding": {
+        "@id": "dedl:Base64Url"
+      }
+    },
+    {
+      "@id": "schema_submodel_document",
+      "@type": "jsonschema:ObjectSchema",
+      "schema:description": "Complete AAS submodel document as defined by IDTA Part 1. Its internal structure is deliberately not modelled: the process passes the document through unchanged."
+    },
+    {
+      "@id": "response_update_submodel_204",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "204: Submodel stored. No response body.",
+      "dedl:statusCode": 204
+    },
+    {
+      "@id": "aas-env-submodel-update",
+      "@type": "dedl:Endpoint",
+      "schema:name": "Update Submodel Endpoint",
+      "schema:description": "Endpoint of the AAS Repository for writing the content of a submodel.",
+      "dedl:exposedBy": {
+        "@id": "aas-env"
+      },
+      "dedl:path": "/submodels/{submodelIdentifier}",
+      "schema:httpMethod": "PUT",
+      "dedl:authenticationRequired": true,
+      "dedl:authenticationProtocol": {
+        "@id": "dedl:OIDC"
+      },
+      "dedl:authenticationScheme": {
+        "@id": "dedl:Bearer"
+      },
+      "dedl:requestHttpBodySchema": {
+        "@id": "schema_submodel_document"
+      },
+      "hctl:forContentType": "application/json",
+      "dedl:httpParameter": [
+        {
+          "@id": "param_authorization"
+        },
+        {
+          "@id": "param_submodel_identifier"
+        }
+      ],
+      "dedl:httpResponse": [
+        {
+          "@id": "response_update_submodel_204"
+        }
+      ]
+    },
+    {
+      "@id": "aas-env-submodel-get",
+      "@type": "dedl:Endpoint",
+      "schema:name": "Get Submodel Endpoint",
+      "schema:description": "Endpoint of the AAS Repository for reading the content of a submodel.",
+      "dedl:exposedBy": {
+        "@id": "aas-env"
+      },
+      "dedl:path": "/submodels/{submodelIdentifier}",
+      "schema:httpMethod": "GET",
+      "dedl:authenticationRequired": true,
+      "dedl:authenticationProtocol": {
+        "@id": "dedl:OIDC"
+      },
+      "dedl:authenticationScheme": {
+        "@id": "dedl:Bearer"
+      },
+      "dedl:httpParameter": [
+        {
+          "@id": "param_authorization"
+        },
+        {
+          "@id": "param_submodel_identifier"
+        }
+      ],
+      "dedl:httpResponse": [
+        {
+          "@id": "response_get_submodel_200"
+        },
+        {
+          "@id": "response_get_submodel_404"
+        }
+      ]
+    },
+    {
+      "@id": "response_get_submodel_200",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "200: Submodel returned.",
+      "dedl:statusCode": 200,
+      "dedl:responseHttpBodySchema": {
+        "@id": "schema_submodel_document"
+      }
+    },
+    {
+      "@id": "response_get_submodel_404",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "404: Submodel not found.",
+      "dedl:statusCode": 404
+    },
+    {
+      "@id": "aas-keycloak",
+      "schema:name": "Keycloak Identity Provider",
+      "schema:description": "Identity and Access Management solution for the S³I ecosystem",
+      "@type": "dedl:IdentityProvider",
+      "dedl:containerImage": "registry.git.rwth-aachen.de/co2for-it/s3i/s3i-server-sdk/keycloak-custom:26.4.7",
+      "dcat:endpointURL": "https://idp.org4711.s3i.org4711-services.de",
+      "dedl:status": {
+        "@id": "dedl:ACTIVE"
+      },
+      "dedl:dependsOn": [
+        {
+          "@id": "fuseki"
+        },
+        {
+          "@id": "postgres"
+        }
+      ],
+      "dedl:endpoint": [
+        {
+          "@id": "keycloak-token-endpoint"
+        },
+        {
+          "@id": "keycloak-certs-endpoint"
+        }
+      ],
+      "dedl:inDataEcosystem": {
+        "@id": "S3I_4711"
+      },
+      "dedl:operatedBy": {
+        "@id": "org4711"
+      }
+    },
+    {
+      "@id": "keycloak-certs-endpoint",
+      "@type": "dedl:Endpoint",
+      "schema:name": "Keycloak JWKS Endpoint",
+      "schema:description": "Endpoint publishing the signing keys of the realm, used to verify access tokens.",
+      "dedl:exposedBy": {
+        "@id": "aas-keycloak"
+      },
+      "dedl:path": "/realms/{realm}/protocol/openid-connect/certs",
+      "schema:httpMethod": "GET",
+      "dedl:authenticationRequired": false,
+      "dedl:httpParameter": [
+        {
+          "@id": "param_realm"
+        }
+      ],
+      "dedl:httpResponse": [
+        {
+          "@id": "response_certs_200"
+        }
+      ]
+    },
+    {
+      "@id": "response_certs_200",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "200: Signing keys of the realm.",
+      "dedl:statusCode": 200,
+      "dedl:responseHttpBodySchema": {
+        "@id": "schema_jwks_response"
+      }
+    },
+    {
+      "@id": "schema_jwks_response",
+      "@type": "jsonschema:ObjectSchema",
+      "schema:description": "JWKS document of the realm.",
+      "jsonschema:properties": [
+        {
+          "@id": "prop_jwks_keys"
+        }
+      ]
+    },
+    {
+      "@id": "prop_jwks_keys",
+      "@type": "jsonschema:ArraySchema",
+      "schema:description": "JSON Web Keys of the realm; the PEP uses the RSA keys marked for signature use.",
+      "jsonschema:propertyName": "keys"
+    },
+    {
+      "@id": "keycloak-token-endpoint",
+      "@type": "dedl:Endpoint",
+      "schema:name": "Keycloak Token Endpoint",
+      "schema:description": "Endpoint for obtaining access tokens using Thing credentials (Client Credentials Flow) in the S³I ecosystem.",
+      "dedl:exposedBy": {
+        "@id": "aas-keycloak"
+      },
+      "dedl:path": "/realms/{realm}/protocol/openid-connect/token",
+      "schema:httpMethod": "POST",
+      "dedl:authenticationRequired": true,
+      "dedl:authenticationProtocol": {
+        "@id": "dedl:OIDC"
+      },
+      "dedl:authenticationScheme": {
+        "@id": "dedl:ClientCredentials"
+      },
+      "dedl:requestHttpBodySchema": {
+        "@id": "schema_token_request"
+      },
+      "hctl:forContentType": "application/x-www-form-urlencoded",
+      "dedl:httpParameter": [
+        {
+          "@id": "param_realm"
+        }
+      ],
+      "dedl:httpResponse": [
+        {
+          "@id": "response_token_200"
+        }
+      ]
+    },
+    {
+      "@id": "response_token_200",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "200: Access token issued for the Thing.",
+      "dedl:statusCode": 200,
+      "dedl:responseHttpBodySchema": {
+        "@id": "schema_token_response"
+      }
+    },
+    {
+      "@id": "schema_token_response",
+      "@type": "jsonschema:ObjectSchema",
+      "schema:description": "Token response of the Keycloak token endpoint. Only the field consumed by the SignUp process is modelled.",
+      "jsonschema:properties": [
+        {
+          "@id": "prop_access_token"
+        }
+      ]
+    },
+    {
+      "@id": "aas-rabbitmq",
+      "schema:name": "RabbitMQ Message Broker",
+      "schema:description": "Message broker for AMQP communication between Things in the S³I ecosystem.",
+      "@type": "dedl:Communication",
+      "dedl:containerImage": "rabbitmq:3.13",
+      "dedl:status": {
+        "@id": "dedl:ACTIVE"
+      },
+      "dedl:inDataEcosystem": {
+        "@id": "S3I_4711"
+      },
+      "dedl:operatedBy": {
+        "@id": "org4711"
+      }
+    },
+    {
+      "@id": "aas-registry",
+      "schema:name": "AAS Directory",
+      "schema:description": "Asset Administration Shell Directory for registering and discovering Things in the S³I ecosystem.",
+      "@type": "dedl:API",
+      "dedl:containerImage": "eclipsebasyx/aas-registry-log-mongodb:2.0.0-milestone-04",
+      "dedl:status": {
+        "@id": "dedl:ACTIVE"
+      },
+      "dedl:dependsOn": [
+        {
+          "@id": "mongo"
+        }
+      ],
+      "dedl:inDataEcosystem": {
+        "@id": "S3I_4711"
+      },
+      "dedl:operatedBy": {
+        "@id": "org4711"
+      }
+    },
+    {
+      "@id": "fuseki",
+      "schema:name": "Apache Jena Fuseki",
+      "schema:description": "RDF triple store holding the data of Keycloak's DIDL extension in the S³I ecosystem, queried via SPARQL.",
+      "@type": "dedl:DataStorage",
+      "dedl:containerImage": "stain/jena-fuseki:latest",
+      "dedl:status": {
+        "@id": "dedl:ACTIVE"
+      },
+      "dedl:inDataEcosystem": {
+        "@id": "S3I_4711"
+      },
+      "dedl:operatedBy": {
+        "@id": "org4711"
+      }
+    },
+    {
+      "@id": "manager-backend",
+      "schema:name": "Manager Backend",
+      "schema:description": "Backend service with REST API for managing and orchestrating Things in the S³I ecosystem.",
+      "@type": "dedl:API",
+      "dedl:containerImage": "registry.git.rwth-aachen.de/co2for-it/s3i/s3i-manager/backend:latest",
+      "dedl:status": {
+        "@id": "dedl:ACTIVE"
+      },
+      "dedl:dependsOn": [
+        {
+          "@id": "aas-config-api"
+        },
+        {
+          "@id": "aas-env"
+        },
+        {
+          "@id": "aas-keycloak"
+        },
+        {
+          "@id": "aas-registry"
+        }
+      ],
+      "dedl:inDataEcosystem": {
+        "@id": "S3I_4711"
+      },
+      "dedl:operatedBy": {
+        "@id": "org4711"
+      }
+    },
+    {
+      "@id": "manager-frontend",
+      "schema:name": "Manager Frontend",
+      "schema:description": "Frontend application for managing and orchestrating Things in the S³I ecosystem.",
+      "@type": "dedl:GUI",
+      "dedl:containerImage": "registry.git.rwth-aachen.de/co2for-it/s3i/s3i-manager/frontend:latest",
+      "dedl:status": {
+        "@id": "dedl:ACTIVE"
+      },
+      "dedl:dependsOn": [
+        {
+          "@id": "aas-config-api"
+        },
+        {
+          "@id": "aas-env"
+        },
+        {
+          "@id": "aas-keycloak"
+        },
+        {
+          "@id": "aas-registry"
+        },
+        {
+          "@id": "manager-backend"
+        }
+      ],
+      "dedl:inDataEcosystem": {
+        "@id": "S3I_4711"
+      },
+      "dedl:operatedBy": {
+        "@id": "org4711"
+      }
+    },
+    {
+      "@id": "mongo",
+      "schema:name": "MongoDB",
+      "schema:description": "Database for AAS Repository and Directory in the S³I ecosystem.",
+      "@type": "dedl:DataStorage",
+      "dedl:containerImage": "mongo:5.0.10",
+      "dedl:status": {
+        "@id": "dedl:ACTIVE"
+      },
+      "dedl:inDataEcosystem": {
+        "@id": "S3I_4711"
+      },
+      "dedl:operatedBy": {
+        "@id": "org4711"
+      }
+    },
+    {
+      "@id": "mqtt",
+      "schema:name": "MQTT Broker",
+      "schema:description": "Message broker for MQTT communication for internal use between components in the S³I ecosystem.",
+      "@type": "dedl:Communication",
+      "dedl:containerImage": "eclipse-mosquitto:2.0.15",
+      "dedl:status": {
+        "@id": "dedl:ACTIVE"
+      },
+      "dedl:inDataEcosystem": {
+        "@id": "S3I_4711"
+      },
+      "dedl:operatedBy": {
+        "@id": "org4711"
+      }
+    },
+    {
+      "@id": "oauthproxy",
+      "schema:name": "OAuth Proxy",
+      "schema:description": "OAuth authentication proxy",
+      "@type": "dedl:Authenticator",
+      "dedl:containerImage": "registry.git.rwth-aachen.de/co2for-it/s3i/oauth_proxy/config",
+      "dedl:status": {
+        "@id": "dedl:ACTIVE"
+      },
+      "dedl:inDataEcosystem": {
+        "@id": "S3I_4711"
+      },
+      "dedl:operatedBy": {
+        "@id": "org4711"
+      }
+    },
+    {
+      "@id": "opa",
+      "schema:name": "Open Policy Agent",
+      "schema:description": "",
+      "@type": "dedl:Authorizator",
+      "dedl:containerImage": "openpolicyagent/opa:latest",
+      "dedl:status": {
+        "@id": "dedl:ACTIVE"
+      },
+      "dedl:inDataEcosystem": {
+        "@id": "S3I_4711"
+      },
+      "dedl:operatedBy": {
+        "@id": "org4711"
+      },
+      "dedl:endpoint": [
+        {
+          "@id": "opa-authz-decision"
+        }
+      ]
+    },
+    {
+      "@id": "opa-authz-decision",
+      "@type": "dedl:Endpoint",
+      "schema:name": "OPA Policy Decision Endpoint",
+      "schema:description": "Data API of the Open Policy Agent that evaluates the S³I authorization policy.",
+      "dedl:exposedBy": {
+        "@id": "opa"
+      },
+      "dedl:path": "/v1/data/s3i/authz/allow",
+      "schema:httpMethod": "POST",
+      "dedl:authenticationRequired": false,
+      "dedl:requestHttpBodySchema": {
+        "@id": "schema_opa_request"
+      },
+      "hctl:forContentType": "application/json",
+      "dedl:httpResponse": [
+        {
+          "@id": "response_opa_200"
+        }
+      ]
+    },
+    {
+      "@id": "schema_opa_request",
+      "@type": "jsonschema:ObjectSchema",
+      "schema:description": "OPA input document.",
+      "jsonschema:properties": [
+        {
+          "@id": "prop_opa_input"
+        }
+      ]
+    },
+    {
+      "@id": "prop_opa_input",
+      "@type": "jsonschema:ObjectSchema",
+      "jsonschema:propertyName": "input",
+      "jsonschema:properties": [
+        {
+          "@id": "prop_opa_request"
+        },
+        {
+          "@id": "prop_opa_secsm"
+        },
+        {
+          "@id": "prop_opa_authzsm"
+        }
+      ]
+    },
+    {
+      "@id": "prop_opa_request",
+      "@type": "jsonschema:ObjectSchema",
+      "jsonschema:propertyName": "request",
+      "jsonschema:properties": [
+        {
+          "@id": "prop_opa_action"
+        },
+        {
+          "@id": "prop_opa_target"
+        }
+      ]
+    },
+    {
+      "@id": "prop_opa_action",
+      "@type": "jsonschema:StringSchema",
+      "jsonschema:propertyName": "action",
+      "schema:description": "Action requested by the I4.0 message, e.g. read."
+    },
+    {
+      "@id": "prop_opa_target",
+      "@type": "jsonschema:StringSchema",
+      "jsonschema:propertyName": "target",
+      "schema:description": "Submodel element path the message addresses."
+    },
+    {
+      "@id": "prop_opa_secsm",
+      "@type": "jsonschema:ObjectSchema",
+      "jsonschema:propertyName": "secsm",
+      "schema:description": "Security submodel of the addressed Thing."
+    },
+    {
+      "@id": "prop_opa_authzsm",
+      "@type": "jsonschema:ObjectSchema",
+      "jsonschema:propertyName": "authzsm",
+      "schema:description": "Authorization submodel of the sending Thing."
+    },
+    {
+      "@id": "response_opa_200",
+      "@type": "dedl:HttpResponse",
+      "schema:description": "200: Policy decision.",
+      "dedl:statusCode": 200,
+      "dedl:responseHttpBodySchema": {
+        "@id": "schema_opa_response"
+      }
+    },
+    {
+      "@id": "schema_opa_response",
+      "@type": "jsonschema:ObjectSchema",
+      "jsonschema:properties": [
+        {
+          "@id": "prop_opa_result"
+        }
+      ]
+    },
+    {
+      "@id": "prop_opa_result",
+      "@type": "jsonschema:BooleanSchema",
+      "jsonschema:propertyName": "result",
+      "schema:description": "True if the policy allows the request."
+    },
+    {
+      "@id": "pep",
+      "schema:name": "Policy Enforcement Point",
+      "schema:description": "Component responsible for enforcing access control policies in the Authorization Framework of the S³I ecosystem.",
+      "@type": "dedl:Authorizator",
+      "dedl:containerImage": "registry.git.rwth-aachen.de/co2for-it/s3i/authorization_framework/pep:latest",
+      "dedl:status": {
+        "@id": "dedl:ACTIVE"
+      },
+      "dedl:dependsOn": [
+        {
+          "@id": "aas-env"
+        },
+        {
+          "@id": "aas-keycloak"
+        },
+        {
+          "@id": "opa"
+        }
+      ],
+      "dedl:inDataEcosystem": {
+        "@id": "S3I_4711"
+      },
+      "dedl:operatedBy": {
+        "@id": "org4711"
+      }
+    },
+    {
+      "@id": "postbox",
+      "schema:name": "Postbox API",
+      "schema:description": "Message handling service in the S³I ecosystem.",
+      "@type": "dedl:Communication",
+      "dedl:containerImage": "registry.git.rwth-aachen.de/co2for-it/s3i/postbox_api:latest",
+      "dedl:status": {
+        "@id": "dedl:ACTIVE"
+      },
+      "dedl:inDataEcosystem": {
+        "@id": "S3I_4711"
+      },
+      "dedl:operatedBy": {
+        "@id": "org4711"
+      }
+    },
+    {
+      "@id": "postgres",
+      "schema:name": "PostgreSQL Database",
+      "schema:description": "Database for Keycloak Identity Provider in the S³I ecosystem.",
+      "@type": "dedl:DataStorage",
+      "dedl:containerImage": "postgres:17",
+      "dedl:status": {
+        "@id": "dedl:ACTIVE"
+      },
+      "dedl:inDataEcosystem": {
+        "@id": "S3I_4711"
+      },
+      "dedl:operatedBy": {
+        "@id": "org4711"
+      }
+    },
+    {
+      "@id": "s3i_signup_process",
+      "schema:name": "SignUp Process for S³I",
+      "schema:description": "User registration process with optional default HMI creation",
+      "@type": [
+        "dedl:Onboarding"
+      ],
+      "dedl:byDataEcosystem": [
+        {
+          "@id": "S3I_4711"
+        }
+      ],
+      "BBO:has_ioSpecification": [
+        {
+          "@id": "io_signup_process"
+        }
+      ],
+      "BBO:has_flowElements": [
+        {
+          "@id": "start_signup"
+        },
+        {
+          "@id": "f_start_to_create_person"
+        },
+        {
+          "@id": "create_person"
+        },
+        {
+          "@id": "f_person_to_gw"
+        },
+        {
+          "@id": "gw_check_hmi"
+        },
+        {
+          "@id": "f_hmi_true_to_token"
+        },
+        {
+          "@id": "f_hmi_false_to_end"
+        },
+        {
+          "@id": "get_token"
+        },
+        {
+          "@id": "f_token_to_create_hmi"
+        },
+        {
+          "@id": "create_hmi"
+        },
+        {
+          "@id": "f_create_hmi_to_link"
+        },
+        {
+          "@id": "link_hmi"
+        },
+        {
+          "@id": "f_link_to_end"
+        },
+        {
+          "@id": "end_signup"
+        }
+      ]
+    },
+    {
+      "@id": "start_signup",
+      "schema:name": "Start SignUp",
+      "schema:description": "Start Event for S³I SignUp",
+      "@type": "BBO:StartEvent"
+    },
+    {
+      "@id": "f_start_to_create_person",
+      "schema:name": "Flow: start -> create person",
+      "@type": "BBO:SequenceFlow",
+      "BBO:has_sourceRef": [
+        {
+          "@id": "start_signup"
+        }
+      ],
+      "BBO:has_targetRef": [
+        {
+          "@id": "create_person"
+        }
+      ]
+    },
+    {
+      "@id": "create_person",
+      "schema:name": "Create Person",
+      "schema:description": "Create a new Person",
+      "@type": "BBO:ServiceTask",
+      "dedl:invokesEndpoint": {
+        "@id": "aas-config-persons-create"
+      },
+      "BBO:has_ioSpecification": [
+        {
+          "@id": "io_create_person"
+        }
+      ],
+      "dedl:mapsInput": [
+        {
+          "@id": "map_create_person_username"
+        },
+        {
+          "@id": "map_create_person_password"
+        },
+        {
+          "@id": "map_create_person_firstname"
+        },
+        {
+          "@id": "map_create_person_lastname"
+        },
+        {
+          "@id": "map_create_person_email"
+        },
+        {
+          "@id": "map_create_person_description"
+        }
+      ],
+      "dedl:mapsOutput": [
+        {
+          "@id": "map_create_person_username_out"
+        },
+        {
+          "@id": "map_create_person_identifier_out"
+        },
+        {
+          "@id": "map_create_person_secret_out"
+        }
+      ]
+    },
+    {
+      "@id": "f_person_to_gw",
+      "schema:name": "Flow: person -> check HMI",
+      "@type": "BBO:SequenceFlow",
+      "BBO:has_sourceRef": [
+        {
+          "@id": "create_person"
+        }
+      ],
+      "BBO:has_targetRef": [
+        {
+          "@id": "gw_check_hmi"
+        }
+      ]
+    },
+    {
+      "@id": "gw_check_hmi",
+      "schema:name": "Check createDefaultHMI",
+      "schema:description": "Gateway to check if default HMI should be created",
+      "@type": "BBO:ExclusiveGateway",
+      "BBO:has_outgoing": [
+        {
+          "@id": "f_hmi_true_to_token"
+        },
+        {
+          "@id": "f_hmi_false_to_end"
+        }
+      ],
+      "BBO:has_default": {
+        "@id": "f_hmi_false_to_end"
+      }
+    },
+    {
+      "@id": "f_hmi_true_to_token",
+      "schema:name": "Flow: createDefaultHMI == true",
+      "@type": "BBO:SequenceFlow",
+      "BBO:has_sourceRef": [
+        {
+          "@id": "gw_check_hmi"
+        }
+      ],
+      "BBO:has_targetRef": [
+        {
+          "@id": "get_token"
+        }
+      ],
+      "BBO:has_conditionExpression": [
+        {
+          "@id": "cond_hmi_true"
+        }
+      ]
+    },
+    {
+      "@id": "f_hmi_false_to_end",
+      "schema:name": "Flow: default, no default HMI requested",
+      "schema:description": "Default flow of gw_check_hmi. Carries no condition expression: BPMN requires the default flow to be taken exactly when no other outgoing condition evaluates to true.",
+      "@type": "BBO:SequenceFlow",
+      "BBO:has_sourceRef": [
+        {
+          "@id": "gw_check_hmi"
+        }
+      ],
+      "BBO:has_targetRef": [
+        {
+          "@id": "end_signup"
+        }
+      ]
+    },
+    {
+      "@id": "cond_hmi_true",
+      "schema:name": "Condition: default HMI requested",
+      "schema:description": "Fires when the caller requested a default HMI. Identifiers inside the body are the @id of the referenced data resources.",
+      "@type": "BBO:FormalExpression",
+      "BBO:body": "signup_create_default_hmi = true",
+      "BBO:language": "https://www.omg.org/spec/DMN/20191111/FEEL/"
+    },
+    {
+      "@id": "get_token",
+      "schema:name": "Get Thing Token",
+      "schema:description": "Get access token using Thing credentials (Client Credentials Flow)",
+      "@type": "BBO:ServiceTask",
+      "dedl:invokesEndpoint": {
+        "@id": "keycloak-token-endpoint"
+      },
+      "BBO:has_ioSpecification": [
+        {
+          "@id": "io_get_token"
+        }
+      ],
+      "dedl:mapsInput": [
+        {
+          "@id": "map_token_realm"
+        },
+        {
+          "@id": "map_token_client_id"
+        },
+        {
+          "@id": "map_token_client_secret"
+        },
+        {
+          "@id": "map_token_grant_type"
+        }
+      ],
+      "dedl:mapsOutput": [
+        {
+          "@id": "map_token_access_token"
+        }
+      ]
+    },
+    {
+      "@id": "f_token_to_create_hmi",
+      "schema:name": "Flow: token -> create HMI",
+      "@type": "BBO:SequenceFlow",
+      "BBO:has_sourceRef": [
+        {
+          "@id": "get_token"
+        }
+      ],
+      "BBO:has_targetRef": [
+        {
+          "@id": "create_hmi"
+        }
+      ]
+    },
+    {
+      "@id": "create_hmi",
+      "schema:name": "Create HMI Thing",
+      "schema:description": "Create default HMI Thing",
+      "@type": "BBO:ServiceTask",
+      "dedl:invokesEndpoint": {
+        "@id": "aas-config-things-create"
+      },
+      "BBO:has_ioSpecification": [
+        {
+          "@id": "io_create_hmi"
+        }
+      ],
+      "dedl:mapsInput": [
+        {
+          "@id": "map_create_hmi_type"
+        },
+        {
+          "@id": "map_create_hmi_name"
+        },
+        {
+          "@id": "map_create_hmi_description"
+        },
+        {
+          "@id": "map_create_hmi_access_token"
+        }
+      ],
+      "dedl:mapsOutput": [
+        {
+          "@id": "map_create_hmi_identifier_out"
+        },
+        {
+          "@id": "map_create_hmi_secret_out"
+        }
+      ]
+    },
+    {
+      "@id": "map_create_hmi_type",
+      "@type": "dedl:ParameterMapping",
+      "dedl:constantValue": "HMI",
+      "dedl:target": {
+        "@id": "prop_thing_type"
+      }
+    },
+    {
+      "@id": "map_create_hmi_name",
+      "@type": "dedl:ParameterMapping",
+      "dedl:valueTemplate": "{signup_username}'s Default HMI",
+      "dedl:insertsDataResource": {
+        "@id": "signup_username"
+      },
+      "dedl:target": {
+        "@id": "prop_thing_name"
+      }
+    },
+    {
+      "@id": "map_create_hmi_description",
+      "@type": "dedl:ParameterMapping",
+      "dedl:constantValue": "Automatically created default HMI for the user",
+      "dedl:target": {
+        "@id": "prop_thing_description"
+      }
+    },
+    {
+      "@id": "map_create_hmi_access_token",
+      "@type": "dedl:ParameterMapping",
+      "dedl:source": {
+        "@id": "access_token"
+      },
+      "dedl:target": {
+        "@id": "param_authorization"
+      }
+    },
+    {
+      "@id": "map_create_hmi_identifier_out",
+      "@type": "dedl:ParameterMapping",
+      "dedl:source": {
+        "@id": "prop_thing_identity_identifier"
+      },
+      "dedl:target": {
+        "@id": "hmi_identifier"
+      }
+    },
+    {
+      "@id": "map_create_hmi_secret_out",
+      "@type": "dedl:ParameterMapping",
+      "dedl:source": {
+        "@id": "prop_thing_identity_secret"
+      },
+      "dedl:target": {
+        "@id": "hmi_secret"
+      }
+    },
+    {
+      "@id": "f_create_hmi_to_link",
+      "schema:name": "Flow: HMI created -> link",
+      "@type": "BBO:SequenceFlow",
+      "BBO:has_sourceRef": [
+        {
+          "@id": "create_hmi"
+        }
+      ],
+      "BBO:has_targetRef": [
+        {
+          "@id": "link_hmi"
+        }
+      ]
+    },
+    {
+      "@id": "link_hmi",
+      "schema:name": "Link HMI as Default",
+      "schema:description": "Link created HMI Thing as default for Person",
+      "@type": "BBO:ServiceTask",
+      "dedl:invokesEndpoint": {
+        "@id": "aas-config-persons-default-hmi-add"
+      },
+      "BBO:has_ioSpecification": [
+        {
+          "@id": "io_link_hmi"
+        }
+      ],
+      "dedl:mapsInput": [
+        {
+          "@id": "map_link_person_id"
+        },
+        {
+          "@id": "map_link_hmi_id"
+        },
+        {
+          "@id": "map_link_access_token"
+        }
+      ]
+    },
+    {
+      "@id": "f_link_to_end",
+      "schema:name": "Flow: link -> end",
+      "@type": "BBO:SequenceFlow",
+      "BBO:has_sourceRef": [
+        {
+          "@id": "link_hmi"
+        }
+      ],
+      "BBO:has_targetRef": [
+        {
+          "@id": "end_signup"
+        }
+      ]
+    },
+    {
+      "@id": "end_signup",
+      "schema:name": "End SignUp",
+      "schema:description": "End Event for S³I SignUp",
+      "@type": "BBO:EndEvent"
+    },
+    {
+      "@id": "io_signup_process",
+      "schema:name": "IO spec of the SignUp process",
+      "schema:description": "Signature of the SignUp process: what a caller has to supply to execute it and what it returns. Independent of the system that triggers the process.",
+      "@type": "BBO:InputOutputSpecification",
+      "BBO:has_inputSet": [
+        {
+          "@id": "signup_process_input"
+        }
+      ],
+      "BBO:has_outputSet": [
+        {
+          "@id": "signup_process_output_without_hmi"
+        },
+        {
+          "@id": "signup_process_output_with_hmi"
+        }
+      ]
+    },
+    {
+      "@id": "signup_process_input",
+      "schema:name": "Input set of the SignUp process",
+      "@type": "BBO:InputSet",
+      "BBO:has_resourceInputRef": [
+        {
+          "@id": "signup_username"
+        },
+        {
+          "@id": "signup_email"
+        },
+        {
+          "@id": "signup_firstname"
+        },
+        {
+          "@id": "signup_lastname"
+        },
+        {
+          "@id": "signup_password"
+        },
+        {
+          "@id": "signup_description"
+        }
+      ],
+      "dedl:optionalInputRef": [
+        {
+          "@id": "signup_description"
+        }
+      ]
+    },
+    {
+      "@id": "signup_process_output_without_hmi",
+      "schema:name": "Output set without default HMI",
+      "schema:description": "Result when no default HMI was created, either because createDefaultHMI was false or because HMI creation failed tolerantly.",
+      "@type": "BBO:OutputSet",
+      "BBO:has_resourceOutputRef": [
+        {
+          "@id": "person_username"
+        },
+        {
+          "@id": "person_thing_identity"
+        },
+        {
+          "@id": "person_thing_secret"
+        }
+      ]
+    },
+    {
+      "@id": "signup_process_output_with_hmi",
+      "schema:name": "Output set including default HMI",
+      "schema:description": "Result when a default HMI was created and linked successfully.",
+      "@type": "BBO:OutputSet",
+      "BBO:has_resourceOutputRef": [
+        {
+          "@id": "person_username"
+        },
+        {
+          "@id": "person_thing_identity"
+        },
+        {
+          "@id": "person_thing_secret"
+        },
+        {
+          "@id": "hmi_identifier"
+        },
+        {
+          "@id": "hmi_secret"
+        }
+      ]
+    },
+    {
+      "@id": "io_create_person",
+      "schema:name": "IO spec create person",
+      "@type": "BBO:InputOutputSpecification",
+      "BBO:has_inputSet": [
+        {
+          "@id": "person_input"
+        }
+      ],
+      "BBO:has_outputSet": [
+        {
+          "@id": "person_output"
+        }
+      ]
+    },
+    {
+      "@id": "person_input",
+      "schema:name": "Input set for create person",
+      "@type": "BBO:InputSet",
+      "BBO:has_resourceInputRef": [
+        {
+          "@id": "signup_username"
+        },
+        {
+          "@id": "signup_email"
+        },
+        {
+          "@id": "signup_firstname"
+        },
+        {
+          "@id": "signup_lastname"
+        },
+        {
+          "@id": "signup_password"
+        },
+        {
+          "@id": "signup_description"
+        }
+      ],
+      "dedl:optionalInputRef": [
+        {
+          "@id": "signup_description"
+        }
+      ]
+    },
+    {
+      "@id": "map_create_person_username",
+      "@type": "dedl:ParameterMapping",
+      "dedl:source": {
+        "@id": "signup_username"
+      },
+      "dedl:target": {
+        "@id": "prop_username"
+      }
+    },
+    {
+      "@id": "map_create_person_password",
+      "@type": "dedl:ParameterMapping",
+      "dedl:source": {
+        "@id": "signup_password"
+      },
+      "dedl:target": {
+        "@id": "prop_password"
+      }
+    },
+    {
+      "@id": "map_create_person_firstname",
+      "@type": "dedl:ParameterMapping",
+      "dedl:source": {
+        "@id": "signup_firstname"
+      },
+      "dedl:target": {
+        "@id": "prop_firstname"
+      }
+    },
+    {
+      "@id": "map_create_person_lastname",
+      "@type": "dedl:ParameterMapping",
+      "dedl:source": {
+        "@id": "signup_lastname"
+      },
+      "dedl:target": {
+        "@id": "prop_lastname"
+      }
+    },
+    {
+      "@id": "map_create_person_email",
+      "@type": "dedl:ParameterMapping",
+      "dedl:source": {
+        "@id": "signup_email"
+      },
+      "dedl:target": {
+        "@id": "prop_email"
+      }
+    },
+    {
+      "@id": "map_create_person_description",
+      "@type": "dedl:ParameterMapping",
+      "dedl:source": {
+        "@id": "signup_description"
+      },
+      "dedl:target": {
+        "@id": "prop_description"
+      }
+    },
+    {
+      "@id": "person_output",
+      "schema:name": "Output set for create person",
+      "@type": "BBO:OutputSet",
+      "BBO:has_resourceOutputRef": [
+        {
+          "@id": "person_username"
+        },
+        {
+          "@id": "person_thing_identity"
+        },
+        {
+          "@id": "person_thing_secret"
+        }
+      ]
+    },
+    {
+      "@id": "map_create_person_username_out",
+      "@type": "dedl:ParameterMapping",
+      "dedl:source": {
+        "@id": "prop_person_username"
+      },
+      "dedl:target": {
+        "@id": "person_username"
+      }
+    },
+    {
+      "@id": "map_create_person_identifier_out",
+      "@type": "dedl:ParameterMapping",
+      "dedl:source": {
+        "@id": "prop_thing_identity_identifier"
+      },
+      "dedl:target": {
+        "@id": "person_thing_identity"
+      }
+    },
+    {
+      "@id": "map_create_person_secret_out",
+      "@type": "dedl:ParameterMapping",
+      "dedl:source": {
+        "@id": "prop_thing_identity_secret"
+      },
+      "dedl:target": {
+        "@id": "person_thing_secret"
+      }
+    },
+    {
+      "@id": "map_link_access_token",
+      "@type": "dedl:ParameterMapping",
+      "dedl:source": {
+        "@id": "access_token"
+      },
+      "dedl:target": {
+        "@id": "param_authorization"
+      }
+    },
+    {
+      "@id": "map_link_person_id",
+      "@type": "dedl:ParameterMapping",
+      "dedl:source": {
+        "@id": "person_thing_identity"
+      },
+      "dedl:target": {
+        "@id": "param_person_dt_id"
+      }
+    },
+    {
+      "@id": "map_link_hmi_id",
+      "@type": "dedl:ParameterMapping",
+      "dedl:source": {
+        "@id": "hmi_identifier"
+      },
+      "dedl:target": {
+        "@id": "param_hmi_id"
+      }
+    },
+    {
+      "@id": "map_token_realm",
+      "@type": "dedl:ParameterMapping",
+      "dedl:constantValue": "KWH",
+      "dedl:target": {
+        "@id": "param_realm"
+      }
+    },
+    {
+      "@id": "map_token_client_id",
+      "@type": "dedl:ParameterMapping",
+      "dedl:source": {
+        "@id": "person_thing_identity"
+      },
+      "dedl:target": {
+        "@id": "prop_client_id"
+      }
+    },
+    {
+      "@id": "map_token_client_secret",
+      "@type": "dedl:ParameterMapping",
+      "dedl:source": {
+        "@id": "person_thing_secret"
+      },
+      "dedl:target": {
+        "@id": "prop_client_secret"
+      }
+    },
+    {
+      "@id": "map_token_grant_type",
+      "@type": "dedl:ParameterMapping",
+      "dedl:constantValue": "client_credentials",
+      "dedl:target": {
+        "@id": "prop_grant_type"
+      }
+    },
+    {
+      "@id": "map_token_access_token",
+      "@type": "dedl:ParameterMapping",
+      "dedl:source": {
+        "@id": "prop_access_token"
+      },
+      "dedl:target": {
+        "@id": "access_token"
+      }
+    },
+    {
+      "@id": "io_get_token",
+      "schema:name": "IO spec get token",
+      "@type": "BBO:InputOutputSpecification",
+      "BBO:has_inputSet": [
+        {
+          "@id": "token_input"
+        }
+      ],
+      "BBO:has_outputSet": [
+        {
+          "@id": "token_output"
+        }
+      ]
+    },
+    {
+      "@id": "token_input",
+      "schema:name": "Input set for get token",
+      "@type": "BBO:InputSet",
+      "BBO:has_resourceInputRef": [
+        {
+          "@id": "person_thing_identity"
+        },
+        {
+          "@id": "person_thing_secret"
+        }
+      ]
+    },
+    {
+      "@id": "token_output",
+      "schema:name": "Output set for get token",
+      "@type": "BBO:OutputSet",
+      "BBO:has_resourceOutputRef": [
+        {
+          "@id": "access_token"
+        }
+      ]
+    },
+    {
+      "@id": "io_create_hmi",
+      "schema:name": "IO spec create HMI",
+      "@type": "BBO:InputOutputSpecification",
+      "BBO:has_inputSet": [
+        {
+          "@id": "hmi_create_input"
+        }
+      ],
+      "BBO:has_outputSet": [
+        {
+          "@id": "hmi_create_output"
+        }
+      ]
+    },
+    {
+      "@id": "hmi_create_input",
+      "schema:name": "Input set for create HMI",
+      "@type": "BBO:InputSet",
+      "BBO:has_resourceInputRef": [
+        {
+          "@id": "signup_username"
+        },
+        {
+          "@id": "access_token"
+        }
+      ]
+    },
+    {
+      "@id": "hmi_create_output",
+      "schema:name": "Output set for create HMI",
+      "@type": "BBO:OutputSet",
+      "BBO:has_resourceOutputRef": [
+        {
+          "@id": "hmi_identifier"
+        },
+        {
+          "@id": "hmi_secret"
+        }
+      ]
+    },
+    {
+      "@id": "io_link_hmi",
+      "schema:name": "IO spec link HMI",
+      "@type": "BBO:InputOutputSpecification",
+      "BBO:has_inputSet": [
+        {
+          "@id": "link_input"
+        }
+      ],
+      "BBO:has_outputSet": [
+        {
+          "@id": "link_output"
+        }
+      ]
+    },
+    {
+      "@id": "link_input",
+      "schema:name": "Input set for link HMI",
+      "@type": "BBO:InputSet",
+      "BBO:has_resourceInputRef": [
+        {
+          "@id": "person_thing_identity"
+        },
+        {
+          "@id": "hmi_identifier"
+        },
+        {
+          "@id": "access_token"
+        }
+      ]
+    },
+    {
+      "@id": "link_output",
+      "schema:name": "Output set for link HMI",
+      "schema:description": "Empty on purpose: answers 201 without a body.",
+      "@type": "BBO:OutputSet"
+    },
+    {
+      "@id": "signup_username",
+      "schema:name": "Username",
+      "@type": "BBO:DataResource",
+      "BBO:type": "xsd:string"
+    },
+    {
+      "@id": "signup_email",
+      "schema:name": "Email",
+      "@type": "BBO:DataResource",
+      "BBO:type": "xsd:string"
+    },
+    {
+      "@id": "signup_firstname",
+      "schema:name": "First Name",
+      "@type": "BBO:DataResource",
+      "BBO:type": "xsd:string"
+    },
+    {
+      "@id": "signup_lastname",
+      "schema:name": "Last Name",
+      "@type": "BBO:DataResource",
+      "BBO:type": "xsd:string"
+    },
+    {
+      "@id": "signup_password",
+      "schema:name": "Password",
+      "@type": "BBO:DataResource",
+      "BBO:type": "xsd:string"
+    },
+    {
+      "@id": "signup_description",
+      "schema:name": "Description",
+      "@type": "BBO:DataResource",
+      "BBO:type": "xsd:string"
+    },
+    {
+      "@id": "person_username",
+      "schema:name": "Person Username",
+      "schema:description": "Username of the created Person in the S³I ecosystem.",
+      "@type": "BBO:DataResource",
+      "BBO:type": "xsd:string"
+    },
+    {
+      "@id": "person_thing_identity",
+      "schema:name": "Person Thing Identity",
+      "schema:description": "Identifier of the created Person Thing",
+      "@type": "BBO:DataResource",
+      "BBO:type": "xsd:anyURI"
+    },
+    {
+      "@id": "person_thing_secret",
+      "schema:name": "Person Thing Secret",
+      "@type": "BBO:DataResource",
+      "BBO:type": "xsd:string"
+    },
+    {
+      "@id": "access_token",
+      "schema:name": "Access Token",
+      "schema:description": "Bearer token for API authentication",
+      "@type": "BBO:DataResource",
+      "BBO:type": "xsd:string"
+    },
+    {
+      "@id": "hmi_identifier",
+      "schema:name": "HMI Identifier",
+      "@type": "BBO:DataResource",
+      "BBO:type": "xsd:anyURI"
+    },
+    {
+      "@id": "hmi_secret",
+      "schema:name": "HMI Secret",
+      "@type": "BBO:DataResource",
+      "BBO:type": "xsd:string"
+    },
+    {
+      "@id": "s3i_store_authorization_submodel",
+      "schema:name": "Store Authorization Submodel",
+      "schema:description": "Registers the Authorization submodel of a Thing at the Config API and writes its content into the AAS Repository.",
+      "@type": "dedl:DataStoring",
+      "dedl:byDataEcosystem": {
+        "@id": "S3I_4711"
+      },
+      "BBO:has_ioSpecification": [
+        {
+          "@id": "io_store_authz_process"
+        }
+      ],
+      "BBO:has_flowElements": [
+        {
+          "@id": "start_store_authz"
+        },
+        {
+          "@id": "f_store_start_to_register"
+        },
+        {
+          "@id": "register_submodel"
+        },
+        {
+          "@id": "f_store_register_to_store"
+        },
+        {
+          "@id": "store_submodel"
+        },
+        {
+          "@id": "f_store_store_to_end"
+        },
+        {
+          "@id": "end_store_authz"
+        }
+      ]
+    },
+    {
+      "@id": "start_store_authz",
+      "schema:name": "Start Store Authorization Submodel",
+      "@type": "BBO:StartEvent"
+    },
+    {
+      "@id": "f_store_start_to_register",
+      "schema:name": "Flow: start -> register submodel",
+      "@type": "BBO:SequenceFlow",
+      "BBO:has_sourceRef": [
+        {
+          "@id": "start_store_authz"
+        }
+      ],
+      "BBO:has_targetRef": [
+        {
+          "@id": "register_submodel"
+        }
+      ]
+    },
+    {
+      "@id": "register_submodel",
+      "schema:name": "Register Submodel",
+      "schema:description": "Register the submodel at the Config API, which creates the repository entry and the directory descriptor.",
+      "@type": "BBO:ServiceTask",
+      "dedl:invokesEndpoint": {
+        "@id": "aas-config-things-submodel-create"
+      },
+      "BBO:has_ioSpecification": [
+        {
+          "@id": "io_register_submodel"
+        }
+      ],
+      "dedl:mapsInput": [
+        {
+          "@id": "map_register_thing_id"
+        },
+        {
+          "@id": "map_register_id_short"
+        },
+        {
+          "@id": "map_register_description"
+        },
+        {
+          "@id": "map_register_token"
+        }
+      ]
+    },
+    {
+      "@id": "f_store_register_to_store",
+      "schema:name": "Flow: register submodel -> store submodel",
+      "@type": "BBO:SequenceFlow",
+      "BBO:has_sourceRef": [
+        {
+          "@id": "register_submodel"
+        }
+      ],
+      "BBO:has_targetRef": [
+        {
+          "@id": "store_submodel"
+        }
+      ]
+    },
+    {
+      "@id": "store_submodel",
+      "schema:name": "Store Submodel Content",
+      "schema:description": "Write the complete submodel document into the AAS Repository.",
+      "@type": "BBO:ServiceTask",
+      "dedl:invokesEndpoint": {
+        "@id": "aas-env-submodel-update"
+      },
+      "BBO:has_ioSpecification": [
+        {
+          "@id": "io_store_submodel"
+        }
+      ],
+      "dedl:mapsInput": [
+        {
+          "@id": "map_store_submodel_id"
+        },
+        {
+          "@id": "map_store_document"
+        },
+        {
+          "@id": "map_store_token"
+        }
+      ]
+    },
+    {
+      "@id": "f_store_store_to_end",
+      "schema:name": "Flow: store submodel -> end",
+      "@type": "BBO:SequenceFlow",
+      "BBO:has_sourceRef": [
+        {
+          "@id": "store_submodel"
+        }
+      ],
+      "BBO:has_targetRef": [
+        {
+          "@id": "end_store_authz"
+        }
+      ]
+    },
+    {
+      "@id": "end_store_authz",
+      "schema:name": "End Store Authorization Submodel",
+      "@type": "BBO:EndEvent"
+    },
+    {
+      "@id": "thing_id",
+      "schema:name": "Thing ID",
+      "@type": "BBO:DataResource",
+      "BBO:type": "xsd:string",
+      "schema:description": "Identifier of a Thing in the S³I ecosystem (URN format)."
+    },
+    {
+      "@id": "authorization_submodel",
+      "schema:name": "Authorization Submodel",
+      "@type": "BBO:DataResource",
+      "schema:description": "Complete Authorization submodel of a Thing as a JSON document."
+    },
+    {
+      "@id": "io_store_authz_process",
+      "schema:name": "IO spec of the Store Authorization Submodel process",
+      "schema:description": "Signature of the process: what a caller has to supply. The process returns nothing; success is the 204 of the last step.",
+      "@type": "BBO:InputOutputSpecification",
+      "BBO:has_inputSet": [
+        {
+          "@id": "store_process_input"
+        }
+      ],
+      "BBO:has_outputSet": [
+        {
+          "@id": "store_process_output"
+        }
+      ]
+    },
+    {
+      "@id": "store_process_input",
+      "schema:name": "Input set of the process",
+      "@type": "BBO:InputSet",
+      "BBO:has_resourceInputRef": [
+        {
+          "@id": "thing_id"
+        },
+        {
+          "@id": "authorization_submodel"
+        },
+        {
+          "@id": "access_token"
+        }
+      ]
+    },
+    {
+      "@id": "store_process_output",
+      "schema:name": "Output set of the process",
+      "@type": "BBO:OutputSet"
+    },
+    {
+      "@id": "io_register_submodel",
+      "schema:name": "IO spec register submodel",
+      "@type": "BBO:InputOutputSpecification",
+      "BBO:has_inputSet": [
+        {
+          "@id": "register_submodel_input"
+        }
+      ],
+      "BBO:has_outputSet": [
+        {
+          "@id": "register_submodel_output"
+        }
+      ]
+    },
+    {
+      "@id": "register_submodel_input",
+      "schema:name": "Input set for register submodel",
+      "@type": "BBO:InputSet",
+      "BBO:has_resourceInputRef": [
+        {
+          "@id": "thing_id"
+        },
+        {
+          "@id": "access_token"
+        }
+      ]
+    },
+    {
+      "@id": "register_submodel_output",
+      "schema:name": "Output set for register submodel",
+      "schema:description": "Empty on purpose: the orchestrator ignores the response of this call.",
+      "@type": "BBO:OutputSet"
+    },
+    {
+      "@id": "io_store_submodel",
+      "schema:name": "IO spec store submodel",
+      "@type": "BBO:InputOutputSpecification",
+      "BBO:has_inputSet": [
+        {
+          "@id": "store_submodel_input"
+        }
+      ],
+      "BBO:has_outputSet": [
+        {
+          "@id": "store_submodel_output"
+        }
+      ]
+    },
+    {
+      "@id": "store_submodel_input",
+      "schema:name": "Input set for store submodel",
+      "@type": "BBO:InputSet",
+      "BBO:has_resourceInputRef": [
+        {
+          "@id": "thing_id"
+        },
+        {
+          "@id": "authorization_submodel"
+        },
+        {
+          "@id": "access_token"
+        }
+      ]
+    },
+    {
+      "@id": "store_submodel_output",
+      "schema:name": "Output set for store submodel",
+      "schema:description": "Empty on purpose: the 204 carries no body.",
+      "@type": "BBO:OutputSet"
+    },
+    {
+      "@id": "map_register_thing_id",
+      "@type": "dedl:ParameterMapping",
+      "dedl:source": {
+        "@id": "thing_id"
+      },
+      "dedl:target": {
+        "@id": "param_thing_id"
+      }
+    },
+    {
+      "@id": "map_register_id_short",
+      "@type": "dedl:ParameterMapping",
+      "dedl:constantValue": "Authorization",
+      "dedl:target": {
+        "@id": "prop_submodel_id_short"
+      }
+    },
+    {
+      "@id": "map_register_description",
+      "@type": "dedl:ParameterMapping",
+      "dedl:constantValue": "Verifiable collection of attributes used for authorization",
+      "dedl:target": {
+        "@id": "prop_submodel_description"
+      }
+    },
+    {
+      "@id": "map_register_token",
+      "@type": "dedl:ParameterMapping",
+      "dedl:source": {
+        "@id": "access_token"
+      },
+      "dedl:target": {
+        "@id": "param_authorization"
+      }
+    },
+    {
+      "@id": "map_store_submodel_id",
+      "@type": "dedl:ParameterMapping",
+      "dedl:valueTemplate": "{thing_id}/Authorization",
+      "dedl:insertsDataResource": {
+        "@id": "thing_id"
+      },
+      "dedl:target": {
+        "@id": "param_submodel_identifier"
+      }
+    },
+    {
+      "@id": "map_store_document",
+      "@type": "dedl:ParameterMapping",
+      "_comment": "The target is the schema of the request body: the whole document is the value.",
+      "dedl:source": {
+        "@id": "authorization_submodel"
+      },
+      "dedl:target": {
+        "@id": "schema_submodel_document"
+      }
+    },
+    {
+      "@id": "map_store_token",
+      "@type": "dedl:ParameterMapping",
+      "dedl:source": {
+        "@id": "access_token"
+      },
+      "dedl:target": {
+        "@id": "param_authorization"
+      }
+    },
+    {
+      "@id": "s3i_authorize_message",
+      "schema:name": "Authorize I4.0 Message",
+      "schema:description": "Decision process of the Policy Enforcement Point: verify the access token, load the Authorization submodel of the sender and the Security submodel of the addressed Thing, and let the Open Policy Agent decide.",
+      "@type": "dedl:Authorization",
+      "dedl:byDataEcosystem": {
+        "@id": "S3I_4711"
+      },
+      "BBO:has_ioSpecification": [
+        {
+          "@id": "io_authorize_process"
+        }
+      ],
+      "BBO:has_flowElements": [
+        {
+          "@id": "start_authorize"
+        },
+        {
+          "@id": "f_authz_start_to_keys"
+        },
+        {
+          "@id": "fetch_signing_keys"
+        },
+        {
+          "@id": "f_authz_keys_to_authzsm"
+        },
+        {
+          "@id": "get_authorization_submodel"
+        },
+        {
+          "@id": "f_authz_authzsm_to_secsm"
+        },
+        {
+          "@id": "get_security_submodel"
+        },
+        {
+          "@id": "f_authz_secsm_to_decision"
+        },
+        {
+          "@id": "evaluate_policy"
+        },
+        {
+          "@id": "f_authz_decision_to_end"
+        },
+        {
+          "@id": "end_authorize"
+        }
+      ]
+    },
+    {
+      "@id": "start_authorize",
+      "schema:name": "Start Authorization",
+      "@type": "BBO:StartEvent"
+    },
+    {
+      "@id": "f_authz_start_to_keys",
+      "schema:name": "Flow: start -> fetch signing keys",
+      "@type": "BBO:SequenceFlow",
+      "BBO:has_sourceRef": [
+        {
+          "@id": "start_authorize"
+        }
+      ],
+      "BBO:has_targetRef": [
+        {
+          "@id": "fetch_signing_keys"
+        }
+      ]
+    },
+    {
+      "@id": "fetch_signing_keys",
+      "schema:name": "Fetch Signing Keys",
+      "schema:description": "Fetch the signing keys of the realm to verify the access token. The PEP caches them.",
+      "@type": "BBO:ServiceTask",
+      "dedl:invokesEndpoint": {
+        "@id": "keycloak-certs-endpoint"
+      },
+      "BBO:has_ioSpecification": [
+        {
+          "@id": "io_fetch_signing_keys"
+        }
+      ],
+      "dedl:mapsInput": [
+        {
+          "@id": "map_certs_realm"
+        }
+      ],
+      "dedl:mapsOutput": [
+        {
+          "@id": "map_certs_keys"
+        }
+      ]
+    },
+    {
+      "@id": "f_authz_keys_to_authzsm",
+      "schema:name": "Flow: fetch signing keys -> authorization submodel",
+      "@type": "BBO:SequenceFlow",
+      "BBO:has_sourceRef": [
+        {
+          "@id": "fetch_signing_keys"
+        }
+      ],
+      "BBO:has_targetRef": [
+        {
+          "@id": "get_authorization_submodel"
+        }
+      ]
+    },
+    {
+      "@id": "get_authorization_submodel",
+      "schema:name": "Get Authorization Submodel",
+      "schema:description": "Read the Authorization submodel of the sending Thing from the AAS Repository.",
+      "@type": "BBO:ServiceTask",
+      "dedl:invokesEndpoint": {
+        "@id": "aas-env-submodel-get"
+      },
+      "BBO:has_ioSpecification": [
+        {
+          "@id": "io_get_authorization_submodel"
+        }
+      ],
+      "dedl:mapsInput": [
+        {
+          "@id": "map_authz_submodel_id"
+        },
+        {
+          "@id": "map_authz_token"
+        }
+      ],
+      "dedl:mapsOutput": [
+        {
+          "@id": "map_authz_submodel_out"
+        }
+      ]
+    },
+    {
+      "@id": "f_authz_authzsm_to_secsm",
+      "schema:name": "Flow: authorization submodel -> security submodel",
+      "@type": "BBO:SequenceFlow",
+      "BBO:has_sourceRef": [
+        {
+          "@id": "get_authorization_submodel"
+        }
+      ],
+      "BBO:has_targetRef": [
+        {
+          "@id": "get_security_submodel"
+        }
+      ]
+    },
+    {
+      "@id": "get_security_submodel",
+      "schema:name": "Get Security Submodel",
+      "schema:description": "Read the Security submodel of the addressed Thing from the AAS Repository.",
+      "@type": "BBO:ServiceTask",
+      "dedl:invokesEndpoint": {
+        "@id": "aas-env-submodel-get"
+      },
+      "BBO:has_ioSpecification": [
+        {
+          "@id": "io_get_security_submodel"
+        }
+      ],
+      "dedl:mapsInput": [
+        {
+          "@id": "map_sec_submodel_id"
+        },
+        {
+          "@id": "map_sec_token"
+        }
+      ],
+      "dedl:mapsOutput": [
+        {
+          "@id": "map_sec_submodel_out"
+        }
+      ]
+    },
+    {
+      "@id": "f_authz_secsm_to_decision",
+      "schema:name": "Flow: security submodel -> evaluate policy",
+      "@type": "BBO:SequenceFlow",
+      "BBO:has_sourceRef": [
+        {
+          "@id": "get_security_submodel"
+        }
+      ],
+      "BBO:has_targetRef": [
+        {
+          "@id": "evaluate_policy"
+        }
+      ]
+    },
+    {
+      "@id": "evaluate_policy",
+      "schema:name": "Evaluate Policy",
+      "schema:description": "Hand both submodels and the requested action to the Open Policy Agent and take its decision.",
+      "@type": "BBO:ServiceTask",
+      "dedl:invokesEndpoint": {
+        "@id": "opa-authz-decision"
+      },
+      "BBO:has_ioSpecification": [
+        {
+          "@id": "io_evaluate_policy"
+        }
+      ],
+      "dedl:mapsInput": [
+        {
+          "@id": "map_opa_action"
+        },
+        {
+          "@id": "map_opa_target"
+        },
+        {
+          "@id": "map_opa_authzsm"
+        },
+        {
+          "@id": "map_opa_secsm"
+        }
+      ],
+      "dedl:mapsOutput": [
+        {
+          "@id": "map_opa_result"
+        }
+      ]
+    },
+    {
+      "@id": "f_authz_decision_to_end",
+      "schema:name": "Flow: evaluate policy -> end",
+      "@type": "BBO:SequenceFlow",
+      "BBO:has_sourceRef": [
+        {
+          "@id": "evaluate_policy"
+        }
+      ],
+      "BBO:has_targetRef": [
+        {
+          "@id": "end_authorize"
+        }
+      ]
+    },
+    {
+      "@id": "end_authorize",
+      "schema:name": "End Authorization",
+      "@type": "BBO:EndEvent"
+    },
+    {
+      "@id": "subject_thing_id",
+      "schema:name": "Subject Thing ID",
+      "@type": "BBO:DataResource",
+      "BBO:type": "xsd:string",
+      "schema:description": "Identifier of the Thing that sends the message."
+    },
+    {
+      "@id": "object_thing_id",
+      "schema:name": "Object Thing ID",
+      "@type": "BBO:DataResource",
+      "BBO:type": "xsd:string",
+      "schema:description": "Identifier of the Thing the message addresses."
+    },
+    {
+      "@id": "requested_action",
+      "schema:name": "Requested Action",
+      "@type": "BBO:DataResource",
+      "BBO:type": "xsd:string",
+      "schema:description": "Action requested by the message, e.g. read."
+    },
+    {
+      "@id": "requested_target",
+      "schema:name": "Requested Target",
+      "@type": "BBO:DataResource",
+      "BBO:type": "xsd:string",
+      "schema:description": "Submodel element path the message addresses."
+    },
+    {
+      "@id": "idp_signing_keys",
+      "schema:name": "IdP Signing Keys",
+      "@type": "BBO:DataResource",
+      "schema:description": "Signing keys of the realm, used to verify an access token."
+    },
+    {
+      "@id": "security_submodel",
+      "schema:name": "Security Submodel",
+      "@type": "BBO:DataResource",
+      "schema:description": "Complete Security submodel of a Thing as a JSON document."
+    },
+    {
+      "@id": "authorization_decision",
+      "schema:name": "Authorization Decision",
+      "@type": "BBO:DataResource",
+      "BBO:type": "xsd:boolean",
+      "schema:description": "Result of the policy evaluation: true if the request is allowed."
+    },
+    {
+      "@id": "io_authorize_process",
+      "schema:name": "IO spec of the Authorize Message process",
+      "schema:description": "Signature of the process: what a caller has to supply to obtain a decision.",
+      "@type": "BBO:InputOutputSpecification",
+      "BBO:has_inputSet": [
+        {
+          "@id": "authorize_process_input"
+        }
+      ],
+      "BBO:has_outputSet": [
+        {
+          "@id": "authorize_process_output"
+        }
+      ]
+    },
+    {
+      "@id": "authorize_process_input",
+      "schema:name": "Input set of the process",
+      "@type": "BBO:InputSet",
+      "BBO:has_resourceInputRef": [
+        {
+          "@id": "access_token"
+        },
+        {
+          "@id": "subject_thing_id"
+        },
+        {
+          "@id": "object_thing_id"
+        },
+        {
+          "@id": "requested_action"
+        },
+        {
+          "@id": "requested_target"
+        }
+      ]
+    },
+    {
+      "@id": "authorize_process_output",
+      "schema:name": "Output set of the process",
+      "@type": "BBO:OutputSet",
+      "BBO:has_resourceOutputRef": [
+        {
+          "@id": "authorization_decision"
+        }
+      ]
+    },
+    {
+      "@id": "io_fetch_signing_keys",
+      "schema:name": "IO spec fetch signing keys",
+      "@type": "BBO:InputOutputSpecification",
+      "BBO:has_inputSet": [
+        {
+          "@id": "certs_input"
+        }
+      ],
+      "BBO:has_outputSet": [
+        {
+          "@id": "certs_output"
+        }
+      ]
+    },
+    {
+      "@id": "certs_input",
+      "schema:name": "Input set for fetch signing keys",
+      "schema:description": "Empty on purpose: the realm is a constant of this ecosystem, not process data.",
+      "@type": "BBO:InputSet"
+    },
+    {
+      "@id": "certs_output",
+      "schema:name": "Output set for fetch signing keys",
+      "@type": "BBO:OutputSet",
+      "BBO:has_resourceOutputRef": [
+        {
+          "@id": "idp_signing_keys"
+        }
+      ]
+    },
+    {
+      "@id": "io_get_authorization_submodel",
+      "schema:name": "IO spec get authorization submodel",
+      "@type": "BBO:InputOutputSpecification",
+      "BBO:has_inputSet": [
+        {
+          "@id": "authz_submodel_input"
+        }
+      ],
+      "BBO:has_outputSet": [
+        {
+          "@id": "authz_submodel_output"
+        }
+      ]
+    },
+    {
+      "@id": "authz_submodel_input",
+      "schema:name": "Input set for get authorization submodel",
+      "@type": "BBO:InputSet",
+      "BBO:has_resourceInputRef": [
+        {
+          "@id": "subject_thing_id"
+        },
+        {
+          "@id": "access_token"
+        }
+      ]
+    },
+    {
+      "@id": "authz_submodel_output",
+      "schema:name": "Output set for get authorization submodel",
+      "@type": "BBO:OutputSet",
+      "BBO:has_resourceOutputRef": [
+        {
+          "@id": "authorization_submodel"
+        }
+      ]
+    },
+    {
+      "@id": "io_get_security_submodel",
+      "schema:name": "IO spec get security submodel",
+      "@type": "BBO:InputOutputSpecification",
+      "BBO:has_inputSet": [
+        {
+          "@id": "security_submodel_input"
+        }
+      ],
+      "BBO:has_outputSet": [
+        {
+          "@id": "security_submodel_output"
+        }
+      ]
+    },
+    {
+      "@id": "security_submodel_input",
+      "schema:name": "Input set for get security submodel",
+      "@type": "BBO:InputSet",
+      "BBO:has_resourceInputRef": [
+        {
+          "@id": "object_thing_id"
+        },
+        {
+          "@id": "access_token"
+        }
+      ]
+    },
+    {
+      "@id": "security_submodel_output",
+      "schema:name": "Output set for get security submodel",
+      "@type": "BBO:OutputSet",
+      "BBO:has_resourceOutputRef": [
+        {
+          "@id": "security_submodel"
+        }
+      ]
+    },
+    {
+      "@id": "io_evaluate_policy",
+      "schema:name": "IO spec evaluate policy",
+      "@type": "BBO:InputOutputSpecification",
+      "BBO:has_inputSet": [
+        {
+          "@id": "policy_input"
+        }
+      ],
+      "BBO:has_outputSet": [
+        {
+          "@id": "policy_output"
+        }
+      ]
+    },
+    {
+      "@id": "policy_input",
+      "schema:name": "Input set for evaluate policy",
+      "@type": "BBO:InputSet",
+      "BBO:has_resourceInputRef": [
+        {
+          "@id": "requested_action"
+        },
+        {
+          "@id": "requested_target"
+        },
+        {
+          "@id": "authorization_submodel"
+        },
+        {
+          "@id": "security_submodel"
+        }
+      ]
+    },
+    {
+      "@id": "policy_output",
+      "schema:name": "Output set for evaluate policy",
+      "@type": "BBO:OutputSet",
+      "BBO:has_resourceOutputRef": [
+        {
+          "@id": "authorization_decision"
+        }
+      ]
+    },
+    {
+      "@id": "map_certs_realm",
+      "@type": "dedl:ParameterMapping",
+      "dedl:constantValue": "KWH",
+      "dedl:target": {
+        "@id": "param_realm"
+      }
+    },
+    {
+      "@id": "map_certs_keys",
+      "@type": "dedl:ParameterMapping",
+      "dedl:source": {
+        "@id": "prop_jwks_keys"
+      },
+      "dedl:target": {
+        "@id": "idp_signing_keys"
+      }
+    },
+    {
+      "@id": "map_authz_submodel_id",
+      "@type": "dedl:ParameterMapping",
+      "dedl:valueTemplate": "{subject_thing_id}/Authorization",
+      "dedl:insertsDataResource": {
+        "@id": "subject_thing_id"
+      },
+      "dedl:target": {
+        "@id": "param_submodel_identifier"
+      }
+    },
+    {
+      "@id": "map_authz_token",
+      "@type": "dedl:ParameterMapping",
+      "dedl:source": {
+        "@id": "access_token"
+      },
+      "dedl:target": {
+        "@id": "param_authorization"
+      }
+    },
+    {
+      "@id": "map_authz_submodel_out",
+      "@type": "dedl:ParameterMapping",
+      "_comment": "The source is the schema of the response: the whole document is the value.",
+      "dedl:source": {
+        "@id": "schema_submodel_document"
+      },
+      "dedl:target": {
+        "@id": "authorization_submodel"
+      }
+    },
+    {
+      "@id": "map_sec_submodel_id",
+      "@type": "dedl:ParameterMapping",
+      "dedl:valueTemplate": "{object_thing_id}/Security",
+      "dedl:insertsDataResource": {
+        "@id": "object_thing_id"
+      },
+      "dedl:target": {
+        "@id": "param_submodel_identifier"
+      }
+    },
+    {
+      "@id": "map_sec_token",
+      "@type": "dedl:ParameterMapping",
+      "dedl:source": {
+        "@id": "access_token"
+      },
+      "dedl:target": {
+        "@id": "param_authorization"
+      }
+    },
+    {
+      "@id": "map_sec_submodel_out",
+      "@type": "dedl:ParameterMapping",
+      "dedl:source": {
+        "@id": "schema_submodel_document"
+      },
+      "dedl:target": {
+        "@id": "security_submodel"
+      }
+    },
+    {
+      "@id": "map_opa_action",
+      "@type": "dedl:ParameterMapping",
+      "dedl:source": {
+        "@id": "requested_action"
+      },
+      "dedl:target": {
+        "@id": "prop_opa_action"
+      }
+    },
+    {
+      "@id": "map_opa_target",
+      "@type": "dedl:ParameterMapping",
+      "dedl:source": {
+        "@id": "requested_target"
+      },
+      "dedl:target": {
+        "@id": "prop_opa_target"
+      }
+    },
+    {
+      "@id": "map_opa_authzsm",
+      "@type": "dedl:ParameterMapping",
+      "dedl:source": {
+        "@id": "authorization_submodel"
+      },
+      "dedl:target": {
+        "@id": "prop_opa_authzsm"
+      }
+    },
+    {
+      "@id": "map_opa_secsm",
+      "@type": "dedl:ParameterMapping",
+      "dedl:source": {
+        "@id": "security_submodel"
+      },
+      "dedl:target": {
+        "@id": "prop_opa_secsm"
+      }
+    },
+    {
+      "@id": "map_opa_result",
+      "@type": "dedl:ParameterMapping",
+      "dedl:source": {
+        "@id": "prop_opa_result"
+      },
+      "dedl:target": {
+        "@id": "authorization_decision"
+      }
+    },
+    {
+      "@id": "s3i_connect_infrastructure",
+      "schema:name": "S3I Connect Infrastructure",
+      "schema:description": "Process for connecting other infrastructures to the S³I ecosystem.",
+      "_comment": "Stub: the process is named, but its tasks are not modeled. It is typed as dedl:Process, since no process class of DEDL-O fits connecting other infrastructures (onboarding refers to the identities of participants).",
+      "@type": "dedl:Process",
+      "dedl:byDataEcosystem": {
+        "@id": "S3I_4711"
+      }
+    },
+    {
+      "@id": "s3i_find_data",
+      "schema:name": "S3I Find Data",
+      "schema:description": "Process for finding and discovering data in the S³I ecosystem.",
+      "_comment": "Stub: the process is named, but its tasks are not modeled.",
+      "@type": "dedl:Finding",
+      "dedl:byDataEcosystem": {
+        "@id": "S3I_4711"
+      }
+    },
+    {
+      "@id": "s3i_share_data",
+      "schema:name": "S3I Share Data",
+      "schema:description": "Process for sharing and exchanging data between participants in the S³I ecosystem.",
+      "_comment": "Stub: the process is named, but its tasks are not modeled.",
+      "@type": "dedl:DataExchanging",
+      "dedl:byDataEcosystem": {
+        "@id": "S3I_4711"
+      }
+    }
+  ]
+}

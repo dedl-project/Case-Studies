@@ -1,0 +1,20 @@
+P,role,X
+cx_fetch_submodel,called,supplier-edc-dataplane
+cx_fetch_submodel,candidate technical element,oem-business-app
+cx_find_manufacturer,called,bpn-discovery
+cx_find_manufacturer,called,central-idp
+cx_find_manufacturer,called,discovery-finder
+cx_find_manufacturer,candidate technical element,oem-business-app
+cx_look_up_twin,called,supplier-edc-dataplane
+cx_look_up_twin,candidate technical element,oem-business-app
+cx_negotiate_access,called,oem-edc-controlplane
+cx_negotiate_access,candidate technical element,oem-business-app
+cx_offer_part_type_twin,called,supplier-dtr
+cx_offer_part_type_twin,called,supplier-idp
+cx_offer_part_type_twin,called,supplier-submodel-service
+cx_offer_part_type_twin,candidate technical element,supplier-edc-dataplane
+cx_offer_part_type_twin,candidate technical element,supplier-ichub
+cx_set_up_contract_offers,called,supplier-edc-controlplane
+cx_set_up_contract_offers,candidate technical element,oem-edc-controlplane
+cx_set_up_contract_offers,candidate technical element,supplier-edc-dataplane
+cx_set_up_contract_offers,candidate technical element,supplier-ichub

@@ -1,0 +1,67 @@
+image,T,operator,kind,X
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,supplier-edc-controlplane,supplier0815,affected process,cx_fetch_submodel
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,supplier-edc-controlplane,supplier0815,affected process,cx_look_up_twin
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,oem-edc-controlplane,oem4711,affected process,cx_negotiate_access
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,supplier-edc-controlplane,supplier0815,affected process,cx_negotiate_access
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,supplier-edc-controlplane,supplier0815,affected process,cx_set_up_contract_offers
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,supplier-edc-controlplane,supplier0815,data sent,aas_id
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,oem-edc-controlplane,oem4711,data sent,asset_filter_property
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,supplier-edc-controlplane,supplier0815,data sent,asset_filter_property
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,oem-edc-controlplane,oem4711,data sent,asset_filter_value
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,supplier-edc-controlplane,supplier0815,data sent,asset_filter_value
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,oem-edc-controlplane,oem4711,data sent,contract_offer
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,supplier-edc-controlplane,supplier0815,data sent,contract_offer
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,oem-edc-controlplane,oem4711,data sent,counter_party_address
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,supplier-edc-controlplane,supplier0815,data sent,counter_party_address
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,oem-edc-controlplane,oem4711,data sent,counter_party_id
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,supplier-edc-controlplane,supplier0815,data sent,counter_party_id
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,oem-edc-controlplane,oem4711,data sent,dsp_protocol
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,supplier-edc-controlplane,supplier0815,data sent,dsp_protocol
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,supplier-edc-controlplane,supplier0815,data sent,edr_token
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,oem-edc-controlplane,oem4711,data sent,edr_transfer_process_id
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,supplier-edc-controlplane,supplier0815,data sent,edr_transfer_process_id
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,oem-edc-controlplane,oem4711,data sent,management_api_key
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,supplier-edc-controlplane,supplier0815,data sent,management_api_key
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,supplier-edc-controlplane,supplier0815,data sent,manufacturer_bpn
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,supplier-edc-controlplane,supplier0815,data sent,manufacturer_part_id
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,oem-edc-controlplane,oem4711,data sent,negotiation_id
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,supplier-edc-controlplane,supplier0815,data sent,negotiation_id
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,oem-edc-controlplane,oem4711,data sent,offer_assigner
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,supplier-edc-controlplane,supplier0815,data sent,offer_assigner
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,oem-edc-controlplane,oem4711,data sent,offered_asset_id
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,supplier-edc-controlplane,supplier0815,data sent,offered_asset_id
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,oem-edc-controlplane,oem4711,data sent,provider_id
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,supplier-edc-controlplane,supplier0815,data sent,provider_id
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,supplier-edc-controlplane,supplier0815,data sent,submodel_id
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,oem-edc-controlplane,oem4711,dependent technical element,oem-business-app
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,supplier-edc-controlplane,supplier0815,dependent technical element,oem-business-app
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,supplier-edc-controlplane,supplier0815,dependent technical element,oem-edc-controlplane
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,supplier-edc-controlplane,supplier0815,dependent technical element,supplier-edc-dataplane
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,supplier-edc-controlplane,supplier0815,dependent technical element,supplier-ichub
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,oem-edc-controlplane,oem4711,involved participant,oem4711
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,supplier-edc-controlplane,supplier0815,involved participant,oem4711
+tractusx/edc-controlplane-postgresql-hashicorp-vault:0.13.0,supplier-edc-controlplane,supplier0815,involved participant,supplier0815
+tractusx/edc-dataplane-hashicorp-vault:0.13.0,supplier-edc-dataplane,supplier0815,affected process,cx_fetch_submodel
+tractusx/edc-dataplane-hashicorp-vault:0.13.0,supplier-edc-dataplane,supplier0815,affected process,cx_look_up_twin
+tractusx/edc-dataplane-hashicorp-vault:0.13.0,supplier-edc-dataplane,supplier0815,data sent,aas_id
+tractusx/edc-dataplane-hashicorp-vault:0.13.0,supplier-edc-dataplane,supplier0815,data sent,edr_token
+tractusx/edc-dataplane-hashicorp-vault:0.13.0,supplier-edc-dataplane,supplier0815,data sent,manufacturer_bpn
+tractusx/edc-dataplane-hashicorp-vault:0.13.0,supplier-edc-dataplane,supplier0815,data sent,manufacturer_part_id
+tractusx/edc-dataplane-hashicorp-vault:0.13.0,supplier-edc-dataplane,supplier0815,data sent,submodel_id
+tractusx/edc-dataplane-hashicorp-vault:0.13.0,supplier-edc-dataplane,supplier0815,dependent technical element,oem-business-app
+tractusx/edc-dataplane-hashicorp-vault:0.13.0,supplier-edc-dataplane,supplier0815,involved participant,supplier0815
+tractusx/sldt-digital-twin-registry:0.13.0,supplier-dtr,supplier0815,affected process,cx_fetch_submodel
+tractusx/sldt-digital-twin-registry:0.13.0,supplier-dtr,supplier0815,affected process,cx_look_up_twin
+tractusx/sldt-digital-twin-registry:0.13.0,supplier-dtr,supplier0815,affected process,cx_offer_part_type_twin
+tractusx/sldt-digital-twin-registry:0.13.0,supplier-dtr,supplier0815,data sent,aas_id
+tractusx/sldt-digital-twin-registry:0.13.0,supplier-dtr,supplier0815,data sent,access_token
+tractusx/sldt-digital-twin-registry:0.13.0,supplier-dtr,supplier0815,data sent,edr_token
+tractusx/sldt-digital-twin-registry:0.13.0,supplier-dtr,supplier0815,data sent,global_asset_id
+tractusx/sldt-digital-twin-registry:0.13.0,supplier-dtr,supplier0815,data sent,manufacturer_bpn
+tractusx/sldt-digital-twin-registry:0.13.0,supplier-dtr,supplier0815,data sent,manufacturer_part_id
+tractusx/sldt-digital-twin-registry:0.13.0,supplier-dtr,supplier0815,data sent,partner_bpn
+tractusx/sldt-digital-twin-registry:0.13.0,supplier-dtr,supplier0815,data sent,submodel_id
+tractusx/sldt-digital-twin-registry:0.13.0,supplier-dtr,supplier0815,dependent technical element,oem-business-app
+tractusx/sldt-digital-twin-registry:0.13.0,supplier-dtr,supplier0815,dependent technical element,supplier-edc-dataplane
+tractusx/sldt-digital-twin-registry:0.13.0,supplier-dtr,supplier0815,dependent technical element,supplier-ichub
+tractusx/sldt-digital-twin-registry:0.13.0,supplier-dtr,supplier0815,involved participant,supplier0815

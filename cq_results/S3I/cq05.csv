@@ -1,0 +1,16 @@
+P,D,optional
+s3i_authorize_message,access_token,false
+s3i_authorize_message,object_thing_id,false
+s3i_authorize_message,requested_action,false
+s3i_authorize_message,requested_target,false
+s3i_authorize_message,subject_thing_id,false
+s3i_signup_process,signup_email,false
+s3i_signup_process,signup_firstname,false
+s3i_signup_process,signup_lastname,false
+s3i_signup_process,signup_password,false
+s3i_signup_process,signup_username,false
+s3i_signup_process,signup_create_default_hmi,true
+s3i_signup_process,signup_description,true
+s3i_store_authorization_submodel,access_token,false
+s3i_store_authorization_submodel,authorization_submodel,false
+s3i_store_authorization_submodel,thing_id,false

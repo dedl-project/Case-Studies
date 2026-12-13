@@ -1,0 +1,9 @@
+P,D,producer,consumer
+s3i_authorize_message,authorization_submodel,get_authorization_submodel,evaluate_policy
+s3i_authorize_message,security_submodel,get_security_submodel,evaluate_policy
+s3i_signup_process,access_token,get_token,create_hmi
+s3i_signup_process,access_token,get_token,link_hmi
+s3i_signup_process,hmi_identifier,create_hmi,link_hmi
+s3i_signup_process,person_thing_identity,create_person,get_token
+s3i_signup_process,person_thing_identity,create_person,link_hmi
+s3i_signup_process,person_thing_secret,create_person,get_token

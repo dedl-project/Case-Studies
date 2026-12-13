@@ -1,0 +1,126 @@
+P,ST,mapping,field,location,origin,value,from
+cx_fetch_submodel,get_submodel_value,map_get_submodel_value_token,Authorization,Header,data,edr_token,process input
+cx_fetch_submodel,get_submodel_value,map_get_submodel_value_submodel_id,submodelId,Path,data,submodel_id,process input
+cx_find_manufacturer,find_bpn_discovery,map_find_bpn_discovery_types,types,Body,constant,"[""manufacturerPartId""]",
+cx_find_manufacturer,find_bpn_discovery,map_find_bpn_discovery_token,Authorization,Header,data,central_access_token,get_central_token
+cx_find_manufacturer,get_central_token,map_get_central_token_client_id,client_id,Body,data,technical_user_client_id,process input
+cx_find_manufacturer,get_central_token,map_get_central_token_client_secret,client_secret,Body,data,technical_user_client_secret,process input
+cx_find_manufacturer,get_central_token,map_get_central_token_grant_type,grant_type,Body,constant,client_credentials,
+cx_find_manufacturer,get_central_token,map_get_central_token_realm,realm,Path,constant,CX-Central,
+cx_find_manufacturer,search_bpn,map_search_bpn_key,(whole body),Body,data,manufacturer_part_id,process input
+cx_find_manufacturer,search_bpn,map_search_bpn_type,type,Body,constant,manufacturerPartId,
+cx_find_manufacturer,search_bpn,map_search_bpn_token,Authorization,Header,data,central_access_token,get_central_token
+cx_look_up_twin,get_shell_descriptor,map_get_shell_descriptor_token,Authorization,Header,data,edr_token,process input
+cx_look_up_twin,get_shell_descriptor,map_get_shell_descriptor_aas_id,aasIdentifier,Path,data,aas_id,look_up_shell
+cx_look_up_twin,look_up_shell,map_look_up_shell_manufacturer_id_name,name,Body,constant,manufacturerId,
+cx_look_up_twin,look_up_shell,map_look_up_shell_part_id_name,name,Body,constant,manufacturerPartId,
+cx_look_up_twin,look_up_shell,map_look_up_shell_part_id_value,value,Body,data,manufacturer_part_id,process input
+cx_look_up_twin,look_up_shell,map_look_up_shell_manufacturer_id_value,value,Body,data,manufacturer_bpn,process input
+cx_look_up_twin,look_up_shell,map_look_up_shell_token,Authorization,Header,data,edr_token,process input
+cx_negotiate_access,discover_connector,map_discover_connector_context,@context,Body,constant,"{""edc"":""https://w3id.org/edc/v0.0.1/ns/"",""tx"":""https://w3id.org/tractusx/v0.0.1/ns/""}",
+cx_negotiate_access,discover_connector,map_discover_connector_type,@type,Body,constant,tx:ConnectorServiceDiscoveryRequest,
+cx_negotiate_access,discover_connector,map_discover_connector_counter_party_id,edc:counterPartyId,Body,data,provider_id,process input
+cx_negotiate_access,discover_connector,map_discover_connector_api_key,X-Api-Key,Header,data,management_api_key,process input
+cx_negotiate_access,get_edr_data_address,map_get_edr_data_address_api_key,X-Api-Key,Header,data,management_api_key,process input
+cx_negotiate_access,get_edr_data_address,map_get_edr_data_address_transfer_process_id,transferProcessId,Path,data,edr_transfer_process_id,query_edr
+cx_negotiate_access,initiate_edr_negotiation,map_initiate_edr_negotiation_context,@context,Body,constant,"[""https://w3id.org/catenax/2025/9/policy/context.jsonld"",""https://w3id.org/dspace/2025/1/odrl-profile.jsonld"",{""@vocab"":""https://w3id.org/edc/v0.0.1/ns/""}]",
+cx_negotiate_access,initiate_edr_negotiation,map_initiate_edr_negotiation_type,@type,Body,constant,ContractRequest,
+cx_negotiate_access,initiate_edr_negotiation,map_initiate_edr_negotiation_assigner,assigner,Body,data,offer_assigner,request_catalog
+cx_negotiate_access,initiate_edr_negotiation,map_initiate_edr_negotiation_callback_addresses,callbackAddresses,Body,constant,[],
+cx_negotiate_access,initiate_edr_negotiation,map_initiate_edr_negotiation_counter_party_address,counterPartyAddress,Body,data,counter_party_address,discover_connector
+cx_negotiate_access,initiate_edr_negotiation,map_initiate_edr_negotiation_offer,policy,Body,data,contract_offer,request_catalog
+cx_negotiate_access,initiate_edr_negotiation,map_initiate_edr_negotiation_protocol,protocol,Body,data,dsp_protocol,discover_connector
+cx_negotiate_access,initiate_edr_negotiation,map_initiate_edr_negotiation_target,target,Body,data,offered_asset_id,request_catalog
+cx_negotiate_access,initiate_edr_negotiation,map_initiate_edr_negotiation_api_key,X-Api-Key,Header,data,management_api_key,process input
+cx_negotiate_access,query_edr,map_query_edr_context,@context,Body,constant,"{""@vocab"":""https://w3id.org/edc/v0.0.1/ns/""}",
+cx_negotiate_access,query_edr,map_query_edr_type,@type,Body,constant,QuerySpec,
+cx_negotiate_access,query_edr,map_query_edr_operand_left,operandLeft,Body,constant,contractNegotiationId,
+cx_negotiate_access,query_edr,map_query_edr_operand_right,operandRight,Body,data,negotiation_id,initiate_edr_negotiation
+cx_negotiate_access,query_edr,map_query_edr_operator,operator,Body,constant,=,
+cx_negotiate_access,query_edr,map_query_edr_api_key,X-Api-Key,Header,data,management_api_key,process input
+cx_negotiate_access,request_catalog,map_request_catalog_context,@context,Body,constant,"[{""@vocab"":""https://w3id.org/edc/v0.0.1/ns/""}]",
+cx_negotiate_access,request_catalog,map_request_catalog_type,@type,Body,constant,CatalogRequest,
+cx_negotiate_access,request_catalog,map_request_catalog_counter_party_address,counterPartyAddress,Body,data,counter_party_address,discover_connector
+cx_negotiate_access,request_catalog,map_request_catalog_counter_party_id,counterPartyId,Body,data,counter_party_id,discover_connector
+cx_negotiate_access,request_catalog,map_request_catalog_operand_left,operandLeft,Body,data,asset_filter_property,process input
+cx_negotiate_access,request_catalog,map_request_catalog_operand_right,operandRight,Body,data,asset_filter_value,process input
+cx_negotiate_access,request_catalog,map_request_catalog_operator,operator,Body,constant,=,
+cx_negotiate_access,request_catalog,map_request_catalog_protocol,protocol,Body,data,dsp_protocol,discover_connector
+cx_negotiate_access,request_catalog,map_request_catalog_api_key,X-Api-Key,Header,data,management_api_key,process input
+cx_offer_part_type_twin,get_supplier_token,map_get_supplier_token_client_id,client_id,Body,data,client_id,process input
+cx_offer_part_type_twin,get_supplier_token,map_get_supplier_token_client_secret,client_secret,Body,data,client_secret,process input
+cx_offer_part_type_twin,get_supplier_token,map_get_supplier_token_grant_type,grant_type,Body,constant,client_credentials,
+cx_offer_part_type_twin,get_supplier_token,map_get_supplier_token_realm,realm,Path,constant,supplier0815,
+cx_offer_part_type_twin,register_shell_descriptor,map_register_shell_descriptor_global_asset_id,globalAssetId,Body,data,global_asset_id,process input
+cx_offer_part_type_twin,register_shell_descriptor,map_register_shell_descriptor_aas_id,id,Body,data,aas_id,process input
+cx_offer_part_type_twin,register_shell_descriptor,map_register_shell_descriptor_manufacturer_id_name,name,Body,constant,manufacturerId,
+cx_offer_part_type_twin,register_shell_descriptor,map_register_shell_descriptor_digital_twin_type_name,name,Body,constant,digitalTwinType,
+cx_offer_part_type_twin,register_shell_descriptor,map_register_shell_descriptor_manufacturer_part_id_name,name,Body,constant,manufacturerPartId,
+cx_offer_part_type_twin,register_shell_descriptor,map_register_shell_descriptor_esi_manufacturer_type,type,Body,constant,GlobalReference,
+cx_offer_part_type_twin,register_shell_descriptor,map_register_shell_descriptor_esi_partner_type,type,Body,constant,GlobalReference,
+cx_offer_part_type_twin,register_shell_descriptor,map_register_shell_descriptor_esi_type,type,Body,constant,ExternalReference,
+cx_offer_part_type_twin,register_shell_descriptor,map_register_shell_descriptor_esi_manufacturer_value,value,Body,constant,BPNL000000000815,
+cx_offer_part_type_twin,register_shell_descriptor,map_register_shell_descriptor_manufacturer_part_id_value,value,Body,data,manufacturer_part_id,process input
+cx_offer_part_type_twin,register_shell_descriptor,map_register_shell_descriptor_esi_partner_value,value,Body,data,partner_bpn,process input
+cx_offer_part_type_twin,register_shell_descriptor,map_register_shell_descriptor_manufacturer_id_value,value,Body,constant,BPNL000000000815,
+cx_offer_part_type_twin,register_shell_descriptor,map_register_shell_descriptor_digital_twin_type_value,value,Body,constant,PartType,
+cx_offer_part_type_twin,register_shell_descriptor,map_register_shell_descriptor_token,Authorization,Header,data,access_token,get_supplier_token
+cx_offer_part_type_twin,register_submodel_descriptor,map_register_submodel_descriptor_endpoint_protocol,endpointProtocol,Body,constant,HTTP,
+cx_offer_part_type_twin,register_submodel_descriptor,map_register_submodel_descriptor_endpoint_protocol_version,endpointProtocolVersion,Body,constant,"[""1.1""]",
+cx_offer_part_type_twin,register_submodel_descriptor,map_register_submodel_descriptor_href,href,Body,template,https://dataplane.supplier0815.example/api/public/{submodel_id}/submodel,submodel_id
+cx_offer_part_type_twin,register_submodel_descriptor,map_register_submodel_descriptor_submodel_id,id,Body,data,submodel_id,process input
+cx_offer_part_type_twin,register_submodel_descriptor,map_register_submodel_descriptor_interface,interface,Body,constant,SUBMODEL-3.0,
+cx_offer_part_type_twin,register_submodel_descriptor,map_register_submodel_descriptor_security_attributes,securityAttributes,Body,constant,"[{""key"":""NONE"",""type"":""NONE"",""value"":""NONE""}]",
+cx_offer_part_type_twin,register_submodel_descriptor,map_register_submodel_descriptor_subprotocol,subprotocol,Body,constant,DSP,
+cx_offer_part_type_twin,register_submodel_descriptor,map_register_submodel_descriptor_subprotocol_body,subprotocolBody,Body,constant,id=supplier0815-part-type-information;dspEndpoint=https://controlplane.supplier0815.example/api/v1/dsp,
+cx_offer_part_type_twin,register_submodel_descriptor,map_register_submodel_descriptor_subprotocol_body_encoding,subprotocolBodyEncoding,Body,constant,plain,
+cx_offer_part_type_twin,register_submodel_descriptor,map_register_submodel_descriptor_semantic_id_key_type,type,Body,constant,GlobalReference,
+cx_offer_part_type_twin,register_submodel_descriptor,map_register_submodel_descriptor_semantic_id_type,type,Body,constant,ExternalReference,
+cx_offer_part_type_twin,register_submodel_descriptor,map_register_submodel_descriptor_semantic_id_key_value,value,Body,constant,urn:samm:io.catenax.part_type_information:1.0.0#PartTypeInformation,
+cx_offer_part_type_twin,register_submodel_descriptor,map_register_submodel_descriptor_token,Authorization,Header,data,access_token,get_supplier_token
+cx_offer_part_type_twin,register_submodel_descriptor,map_register_submodel_descriptor_aas_id,aasIdentifier,Path,data,aas_id,process input
+cx_offer_part_type_twin,upload_submodel,map_upload_submodel_document,(whole body),Body,data,part_type_information,process input
+cx_offer_part_type_twin,upload_submodel,map_upload_submodel_token,Authorization,Header,data,access_token,get_supplier_token
+cx_offer_part_type_twin,upload_submodel,map_upload_submodel_semantic_id,semantic_id,Path,constant,urn:samm:io.catenax.part_type_information:1.0.0#PartTypeInformation,
+cx_offer_part_type_twin,upload_submodel,map_upload_submodel_submodel_id,submodel_id,Path,data,submodel_id,process input
+cx_set_up_contract_offers,create_access_policy,map_create_access_policy_context,@context,Body,constant,"[""https://w3id.org/catenax/2025/9/policy/odrl.jsonld"",""https://w3id.org/catenax/2025/9/policy/context.jsonld"",{""@vocab"":""https://w3id.org/edc/v0.0.1/ns/""}]",
+cx_set_up_contract_offers,create_access_policy,map_create_access_policy_id,@id,Body,constant,supplier0815-access-membership,
+cx_set_up_contract_offers,create_access_policy,map_create_access_policy_type,@type,Body,constant,PolicyDefinition,
+cx_set_up_contract_offers,create_access_policy,map_create_access_policy_policy,policy,Body,constant,"{""@type"":""Set"",""obligation"":[],""permission"":[{""action"":""access"",""constraint"":{""leftOperand"":""Membership"",""operator"":""eq"",""rightOperand"":""active""}}],""prohibition"":[]}",
+cx_set_up_contract_offers,create_access_policy,map_create_access_policy_api_key,X-Api-Key,Header,data,management_api_key,process input
+cx_set_up_contract_offers,create_dtr_asset,map_create_dtr_asset_context,@context,Body,constant,"{""@vocab"":""https://w3id.org/edc/v0.0.1/ns/"",""aas-semantics"":""https://admin-shell.io/aas/3/0/HasSemantics/"",""cx-common"":""https://w3id.org/catenax/ontology/common#"",""cx-taxo"":""https://w3id.org/catenax/taxonomy#"",""dct"":""http://purl.org/dc/terms/""}",
+cx_set_up_contract_offers,create_dtr_asset,map_create_dtr_asset_id,@id,Body,constant,supplier0815-dtr,
+cx_set_up_contract_offers,create_dtr_asset,map_create_dtr_asset_type,@type,Body,constant,Asset,
+cx_set_up_contract_offers,create_dtr_asset,map_create_dtr_asset_data_address,dataAddress,Body,constant,"{""@type"":""DataAddress"",""baseUrl"":""https://dtr.supplier0815.example/api/v3"",""oauth2:clientId"":""edc-dataplane"",""oauth2:clientSecretKey"":""supplier0815-dtr-client-secret"",""oauth2:tokenUrl"":""https://idp.supplier0815.example/realms/supplier0815/protocol/openid-connect/token"",""proxyBody"":""true"",""proxyMethod"":""true"",""proxyPath"":""true"",""proxyQueryParams"":""true"",""type"":""HttpData""}",
+cx_set_up_contract_offers,create_dtr_asset,map_create_dtr_asset_properties,properties,Body,constant,"{""cx-common:version"":""3.0"",""dct:type"":{""@id"":""cx-taxo:DigitalTwinRegistry""}}",
+cx_set_up_contract_offers,create_dtr_asset,map_create_dtr_asset_api_key,X-Api-Key,Header,data,management_api_key,process input
+cx_set_up_contract_offers,create_dtr_contract_definition,map_create_dtr_contract_definition_context,@context,Body,constant,"{""@vocab"":""https://w3id.org/edc/v0.0.1/ns/""}",
+cx_set_up_contract_offers,create_dtr_contract_definition,map_create_dtr_contract_definition_id,@id,Body,constant,supplier0815-dtr-offer,
+cx_set_up_contract_offers,create_dtr_contract_definition,map_create_dtr_contract_definition_type,@type,Body,constant,ContractDefinition,
+cx_set_up_contract_offers,create_dtr_contract_definition,map_create_dtr_contract_definition_access_policy,accessPolicyId,Body,constant,supplier0815-access-membership,
+cx_set_up_contract_offers,create_dtr_contract_definition,map_create_dtr_contract_definition_selector,assetsSelector,Body,constant,"{""@type"":""Criterion"",""operandLeft"":""https://w3id.org/edc/v0.0.1/ns/id"",""operandRight"":""supplier0815-dtr"",""operator"":""=""}",
+cx_set_up_contract_offers,create_dtr_contract_definition,map_create_dtr_contract_definition_contract_policy,contractPolicyId,Body,constant,supplier0815-usage-dtr,
+cx_set_up_contract_offers,create_dtr_contract_definition,map_create_dtr_contract_definition_api_key,X-Api-Key,Header,data,management_api_key,process input
+cx_set_up_contract_offers,create_dtr_usage_policy,map_create_dtr_usage_policy_context,@context,Body,constant,"[""https://w3id.org/catenax/2025/9/policy/odrl.jsonld"",""https://w3id.org/catenax/2025/9/policy/context.jsonld"",{""@vocab"":""https://w3id.org/edc/v0.0.1/ns/""}]",
+cx_set_up_contract_offers,create_dtr_usage_policy,map_create_dtr_usage_policy_id,@id,Body,constant,supplier0815-usage-dtr,
+cx_set_up_contract_offers,create_dtr_usage_policy,map_create_dtr_usage_policy_type,@type,Body,constant,PolicyDefinition,
+cx_set_up_contract_offers,create_dtr_usage_policy,map_create_dtr_usage_policy_policy,policy,Body,constant,"{""@type"":""Set"",""obligation"":[],""permission"":[{""action"":""use"",""constraint"":{""and"":[{""leftOperand"":""FrameworkAgreement"",""operator"":""eq"",""rightOperand"":""DataExchangeGovernance:1.0""},{""leftOperand"":""Membership"",""operator"":""eq"",""rightOperand"":""active""},{""leftOperand"":""UsagePurpose"",""operator"":""isAnyOf"",""rightOperand"":""cx.core.digitalTwinRegistry:1""}]}}],""prohibition"":[]}",
+cx_set_up_contract_offers,create_dtr_usage_policy,map_create_dtr_usage_policy_api_key,X-Api-Key,Header,data,management_api_key,process input
+cx_set_up_contract_offers,create_industry_core_usage_policy,map_create_industry_core_usage_policy_context,@context,Body,constant,"[""https://w3id.org/catenax/2025/9/policy/odrl.jsonld"",""https://w3id.org/catenax/2025/9/policy/context.jsonld"",{""@vocab"":""https://w3id.org/edc/v0.0.1/ns/""}]",
+cx_set_up_contract_offers,create_industry_core_usage_policy,map_create_industry_core_usage_policy_id,@id,Body,constant,supplier0815-usage-industrycore,
+cx_set_up_contract_offers,create_industry_core_usage_policy,map_create_industry_core_usage_policy_type,@type,Body,constant,PolicyDefinition,
+cx_set_up_contract_offers,create_industry_core_usage_policy,map_create_industry_core_usage_policy_policy,policy,Body,constant,"{""@type"":""Set"",""obligation"":[],""permission"":[{""action"":""use"",""constraint"":{""and"":[{""leftOperand"":""FrameworkAgreement"",""operator"":""eq"",""rightOperand"":""DataExchangeGovernance:1.0""},{""leftOperand"":""Membership"",""operator"":""eq"",""rightOperand"":""active""},{""leftOperand"":""UsagePurpose"",""operator"":""isAnyOf"",""rightOperand"":""cx.core.industrycore:1""}]}}],""prohibition"":[]}",
+cx_set_up_contract_offers,create_industry_core_usage_policy,map_create_industry_core_usage_policy_api_key,X-Api-Key,Header,data,management_api_key,process input
+cx_set_up_contract_offers,create_part_type_asset,map_create_part_type_asset_context,@context,Body,constant,"{""@vocab"":""https://w3id.org/edc/v0.0.1/ns/"",""aas-semantics"":""https://admin-shell.io/aas/3/0/HasSemantics/"",""cx-common"":""https://w3id.org/catenax/ontology/common#"",""cx-taxo"":""https://w3id.org/catenax/taxonomy#"",""dct"":""http://purl.org/dc/terms/""}",
+cx_set_up_contract_offers,create_part_type_asset,map_create_part_type_asset_id,@id,Body,constant,supplier0815-part-type-information,
+cx_set_up_contract_offers,create_part_type_asset,map_create_part_type_asset_type,@type,Body,constant,Asset,
+cx_set_up_contract_offers,create_part_type_asset,map_create_part_type_asset_data_address,dataAddress,Body,constant,"{""@type"":""DataAddress"",""baseUrl"":""https://submodels.supplier0815.example/submodel-dispatcher/urn%3Asamm%3Aio.catenax.part_type_information%3A1.0.0%23PartTypeInformation"",""oauth2:clientId"":""edc-dataplane"",""oauth2:clientSecretKey"":""supplier0815-submodel-client-secret"",""oauth2:tokenUrl"":""https://idp.supplier0815.example/realms/supplier0815/protocol/openid-connect/token"",""proxyMethod"":""false"",""proxyPath"":""true"",""proxyQueryParams"":""false"",""type"":""HttpData""}",
+cx_set_up_contract_offers,create_part_type_asset,map_create_part_type_asset_properties,properties,Body,constant,"{""aas-semantics:semanticId"":{""@id"":""urn:samm:io.catenax.part_type_information:1.0.0#PartTypeInformation""},""cx-common:version"":""3.0"",""dct:type"":{""@id"":""cx-taxo:SubmodelBundle""}}",
+cx_set_up_contract_offers,create_part_type_asset,map_create_part_type_asset_api_key,X-Api-Key,Header,data,management_api_key,process input
+cx_set_up_contract_offers,create_part_type_contract_definition,map_create_part_type_contract_definition_context,@context,Body,constant,"{""@vocab"":""https://w3id.org/edc/v0.0.1/ns/""}",
+cx_set_up_contract_offers,create_part_type_contract_definition,map_create_part_type_contract_definition_id,@id,Body,constant,supplier0815-part-type-information-offer,
+cx_set_up_contract_offers,create_part_type_contract_definition,map_create_part_type_contract_definition_type,@type,Body,constant,ContractDefinition,
+cx_set_up_contract_offers,create_part_type_contract_definition,map_create_part_type_contract_definition_access_policy,accessPolicyId,Body,constant,supplier0815-access-membership,
+cx_set_up_contract_offers,create_part_type_contract_definition,map_create_part_type_contract_definition_selector,assetsSelector,Body,constant,"{""@type"":""Criterion"",""operandLeft"":""https://w3id.org/edc/v0.0.1/ns/id"",""operandRight"":""supplier0815-part-type-information"",""operator"":""=""}",
+cx_set_up_contract_offers,create_part_type_contract_definition,map_create_part_type_contract_definition_contract_policy,contractPolicyId,Body,constant,supplier0815-usage-industrycore,
+cx_set_up_contract_offers,create_part_type_contract_definition,map_create_part_type_contract_definition_api_key,X-Api-Key,Header,data,management_api_key,process input

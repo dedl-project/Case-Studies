@@ -1,0 +1,11 @@
+EP,ST,field,D
+aas-config-persons-create,create_person,identifier,person_thing_identity
+aas-config-persons-create,create_person,secret,person_thing_secret
+aas-config-persons-create,create_person,username,person_username
+aas-config-things-create,create_hmi,identifier,hmi_identifier
+aas-config-things-create,create_hmi,secret,hmi_secret
+aas-env-submodel-get,get_authorization_submodel,(whole body),authorization_submodel
+aas-env-submodel-get,get_security_submodel,(whole body),security_submodel
+keycloak-certs-endpoint,fetch_signing_keys,keys,idp_signing_keys
+keycloak-token-endpoint,get_token,access_token,access_token
+opa-authz-decision,evaluate_policy,result,authorization_decision

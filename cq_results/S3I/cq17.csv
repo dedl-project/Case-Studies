@@ -1,0 +1,19 @@
+E,P,kind,X
+S3I_4711,s3i_authorize_message,called operator,org4711
+S3I_4711,s3i_authorize_message,own input,access_token
+S3I_4711,s3i_authorize_message,own input,object_thing_id
+S3I_4711,s3i_authorize_message,own input,requested_action
+S3I_4711,s3i_authorize_message,own input,requested_target
+S3I_4711,s3i_authorize_message,own input,subject_thing_id
+S3I_4711,s3i_signup_process,called operator,org4711
+S3I_4711,s3i_signup_process,own input,signup_create_default_hmi
+S3I_4711,s3i_signup_process,own input,signup_description
+S3I_4711,s3i_signup_process,own input,signup_email
+S3I_4711,s3i_signup_process,own input,signup_firstname
+S3I_4711,s3i_signup_process,own input,signup_lastname
+S3I_4711,s3i_signup_process,own input,signup_password
+S3I_4711,s3i_signup_process,own input,signup_username
+S3I_4711,s3i_store_authorization_submodel,called operator,org4711
+S3I_4711,s3i_store_authorization_submodel,own input,access_token
+S3I_4711,s3i_store_authorization_submodel,own input,authorization_submodel
+S3I_4711,s3i_store_authorization_submodel,own input,thing_id

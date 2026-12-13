@@ -1,0 +1,11 @@
+kind,X
+technical element,bdrs
+technical element,bpdm
+technical element,credential-issuer
+technical element,oem-business-app
+technical element,oem-wallet
+technical element,portal
+technical element,portal-backend
+technical element,shared-idp
+technical element,supplier-ichub
+technical element,supplier-wallet

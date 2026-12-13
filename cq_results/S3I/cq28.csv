@@ -1,0 +1,187 @@
+image,T,operator,kind,X
+eclipse-mosquitto:2.0.15,mqtt,org4711,affected process,s3i_authorize_message
+eclipse-mosquitto:2.0.15,mqtt,org4711,affected process,s3i_signup_process
+eclipse-mosquitto:2.0.15,mqtt,org4711,affected process,s3i_store_authorization_submodel
+eclipse-mosquitto:2.0.15,mqtt,org4711,data sent,access_token
+eclipse-mosquitto:2.0.15,mqtt,org4711,data sent,authorization_submodel
+eclipse-mosquitto:2.0.15,mqtt,org4711,data sent,hmi_identifier
+eclipse-mosquitto:2.0.15,mqtt,org4711,data sent,object_thing_id
+eclipse-mosquitto:2.0.15,mqtt,org4711,data sent,person_thing_identity
+eclipse-mosquitto:2.0.15,mqtt,org4711,data sent,signup_description
+eclipse-mosquitto:2.0.15,mqtt,org4711,data sent,signup_email
+eclipse-mosquitto:2.0.15,mqtt,org4711,data sent,signup_firstname
+eclipse-mosquitto:2.0.15,mqtt,org4711,data sent,signup_lastname
+eclipse-mosquitto:2.0.15,mqtt,org4711,data sent,signup_password
+eclipse-mosquitto:2.0.15,mqtt,org4711,data sent,signup_username
+eclipse-mosquitto:2.0.15,mqtt,org4711,data sent,subject_thing_id
+eclipse-mosquitto:2.0.15,mqtt,org4711,data sent,thing_id
+eclipse-mosquitto:2.0.15,mqtt,org4711,dependent technical element,aas-config-api
+eclipse-mosquitto:2.0.15,mqtt,org4711,dependent technical element,aas-env
+eclipse-mosquitto:2.0.15,mqtt,org4711,dependent technical element,manager-backend
+eclipse-mosquitto:2.0.15,mqtt,org4711,dependent technical element,manager-frontend
+eclipse-mosquitto:2.0.15,mqtt,org4711,dependent technical element,pep
+eclipse-mosquitto:2.0.15,mqtt,org4711,involved participant,org4711
+eclipsebasyx/aas-environment:2.0.0-milestone-04,aas-env,org4711,affected process,s3i_authorize_message
+eclipsebasyx/aas-environment:2.0.0-milestone-04,aas-env,org4711,affected process,s3i_signup_process
+eclipsebasyx/aas-environment:2.0.0-milestone-04,aas-env,org4711,affected process,s3i_store_authorization_submodel
+eclipsebasyx/aas-environment:2.0.0-milestone-04,aas-env,org4711,data sent,access_token
+eclipsebasyx/aas-environment:2.0.0-milestone-04,aas-env,org4711,data sent,authorization_submodel
+eclipsebasyx/aas-environment:2.0.0-milestone-04,aas-env,org4711,data sent,hmi_identifier
+eclipsebasyx/aas-environment:2.0.0-milestone-04,aas-env,org4711,data sent,object_thing_id
+eclipsebasyx/aas-environment:2.0.0-milestone-04,aas-env,org4711,data sent,person_thing_identity
+eclipsebasyx/aas-environment:2.0.0-milestone-04,aas-env,org4711,data sent,signup_description
+eclipsebasyx/aas-environment:2.0.0-milestone-04,aas-env,org4711,data sent,signup_email
+eclipsebasyx/aas-environment:2.0.0-milestone-04,aas-env,org4711,data sent,signup_firstname
+eclipsebasyx/aas-environment:2.0.0-milestone-04,aas-env,org4711,data sent,signup_lastname
+eclipsebasyx/aas-environment:2.0.0-milestone-04,aas-env,org4711,data sent,signup_password
+eclipsebasyx/aas-environment:2.0.0-milestone-04,aas-env,org4711,data sent,signup_username
+eclipsebasyx/aas-environment:2.0.0-milestone-04,aas-env,org4711,data sent,subject_thing_id
+eclipsebasyx/aas-environment:2.0.0-milestone-04,aas-env,org4711,data sent,thing_id
+eclipsebasyx/aas-environment:2.0.0-milestone-04,aas-env,org4711,dependent technical element,aas-config-api
+eclipsebasyx/aas-environment:2.0.0-milestone-04,aas-env,org4711,dependent technical element,manager-backend
+eclipsebasyx/aas-environment:2.0.0-milestone-04,aas-env,org4711,dependent technical element,manager-frontend
+eclipsebasyx/aas-environment:2.0.0-milestone-04,aas-env,org4711,dependent technical element,pep
+eclipsebasyx/aas-environment:2.0.0-milestone-04,aas-env,org4711,involved participant,org4711
+eclipsebasyx/aas-registry-log-mongodb:2.0.0-milestone-04,aas-registry,org4711,affected process,s3i_authorize_message
+eclipsebasyx/aas-registry-log-mongodb:2.0.0-milestone-04,aas-registry,org4711,affected process,s3i_signup_process
+eclipsebasyx/aas-registry-log-mongodb:2.0.0-milestone-04,aas-registry,org4711,affected process,s3i_store_authorization_submodel
+eclipsebasyx/aas-registry-log-mongodb:2.0.0-milestone-04,aas-registry,org4711,data sent,access_token
+eclipsebasyx/aas-registry-log-mongodb:2.0.0-milestone-04,aas-registry,org4711,data sent,authorization_submodel
+eclipsebasyx/aas-registry-log-mongodb:2.0.0-milestone-04,aas-registry,org4711,data sent,hmi_identifier
+eclipsebasyx/aas-registry-log-mongodb:2.0.0-milestone-04,aas-registry,org4711,data sent,object_thing_id
+eclipsebasyx/aas-registry-log-mongodb:2.0.0-milestone-04,aas-registry,org4711,data sent,person_thing_identity
+eclipsebasyx/aas-registry-log-mongodb:2.0.0-milestone-04,aas-registry,org4711,data sent,signup_description
+eclipsebasyx/aas-registry-log-mongodb:2.0.0-milestone-04,aas-registry,org4711,data sent,signup_email
+eclipsebasyx/aas-registry-log-mongodb:2.0.0-milestone-04,aas-registry,org4711,data sent,signup_firstname
+eclipsebasyx/aas-registry-log-mongodb:2.0.0-milestone-04,aas-registry,org4711,data sent,signup_lastname
+eclipsebasyx/aas-registry-log-mongodb:2.0.0-milestone-04,aas-registry,org4711,data sent,signup_password
+eclipsebasyx/aas-registry-log-mongodb:2.0.0-milestone-04,aas-registry,org4711,data sent,signup_username
+eclipsebasyx/aas-registry-log-mongodb:2.0.0-milestone-04,aas-registry,org4711,data sent,subject_thing_id
+eclipsebasyx/aas-registry-log-mongodb:2.0.0-milestone-04,aas-registry,org4711,data sent,thing_id
+eclipsebasyx/aas-registry-log-mongodb:2.0.0-milestone-04,aas-registry,org4711,dependent technical element,aas-config-api
+eclipsebasyx/aas-registry-log-mongodb:2.0.0-milestone-04,aas-registry,org4711,dependent technical element,aas-env
+eclipsebasyx/aas-registry-log-mongodb:2.0.0-milestone-04,aas-registry,org4711,dependent technical element,manager-backend
+eclipsebasyx/aas-registry-log-mongodb:2.0.0-milestone-04,aas-registry,org4711,dependent technical element,manager-frontend
+eclipsebasyx/aas-registry-log-mongodb:2.0.0-milestone-04,aas-registry,org4711,dependent technical element,pep
+eclipsebasyx/aas-registry-log-mongodb:2.0.0-milestone-04,aas-registry,org4711,involved participant,org4711
+mongo:5.0.10,mongo,org4711,affected process,s3i_authorize_message
+mongo:5.0.10,mongo,org4711,affected process,s3i_signup_process
+mongo:5.0.10,mongo,org4711,affected process,s3i_store_authorization_submodel
+mongo:5.0.10,mongo,org4711,data sent,access_token
+mongo:5.0.10,mongo,org4711,data sent,authorization_submodel
+mongo:5.0.10,mongo,org4711,data sent,hmi_identifier
+mongo:5.0.10,mongo,org4711,data sent,object_thing_id
+mongo:5.0.10,mongo,org4711,data sent,person_thing_identity
+mongo:5.0.10,mongo,org4711,data sent,signup_description
+mongo:5.0.10,mongo,org4711,data sent,signup_email
+mongo:5.0.10,mongo,org4711,data sent,signup_firstname
+mongo:5.0.10,mongo,org4711,data sent,signup_lastname
+mongo:5.0.10,mongo,org4711,data sent,signup_password
+mongo:5.0.10,mongo,org4711,data sent,signup_username
+mongo:5.0.10,mongo,org4711,data sent,subject_thing_id
+mongo:5.0.10,mongo,org4711,data sent,thing_id
+mongo:5.0.10,mongo,org4711,dependent technical element,aas-config-api
+mongo:5.0.10,mongo,org4711,dependent technical element,aas-env
+mongo:5.0.10,mongo,org4711,dependent technical element,aas-registry
+mongo:5.0.10,mongo,org4711,dependent technical element,manager-backend
+mongo:5.0.10,mongo,org4711,dependent technical element,manager-frontend
+mongo:5.0.10,mongo,org4711,dependent technical element,pep
+mongo:5.0.10,mongo,org4711,involved participant,org4711
+openpolicyagent/opa:latest,opa,org4711,affected process,s3i_authorize_message
+openpolicyagent/opa:latest,opa,org4711,data sent,authorization_submodel
+openpolicyagent/opa:latest,opa,org4711,data sent,requested_action
+openpolicyagent/opa:latest,opa,org4711,data sent,requested_target
+openpolicyagent/opa:latest,opa,org4711,data sent,security_submodel
+openpolicyagent/opa:latest,opa,org4711,dependent technical element,pep
+openpolicyagent/opa:latest,opa,org4711,involved participant,org4711
+postgres:17,postgres,org4711,affected process,s3i_authorize_message
+postgres:17,postgres,org4711,affected process,s3i_signup_process
+postgres:17,postgres,org4711,affected process,s3i_store_authorization_submodel
+postgres:17,postgres,org4711,data sent,access_token
+postgres:17,postgres,org4711,data sent,hmi_identifier
+postgres:17,postgres,org4711,data sent,person_thing_identity
+postgres:17,postgres,org4711,data sent,person_thing_secret
+postgres:17,postgres,org4711,data sent,signup_description
+postgres:17,postgres,org4711,data sent,signup_email
+postgres:17,postgres,org4711,data sent,signup_firstname
+postgres:17,postgres,org4711,data sent,signup_lastname
+postgres:17,postgres,org4711,data sent,signup_password
+postgres:17,postgres,org4711,data sent,signup_username
+postgres:17,postgres,org4711,data sent,thing_id
+postgres:17,postgres,org4711,dependent technical element,aas-config-api
+postgres:17,postgres,org4711,dependent technical element,aas-keycloak
+postgres:17,postgres,org4711,dependent technical element,manager-backend
+postgres:17,postgres,org4711,dependent technical element,manager-frontend
+postgres:17,postgres,org4711,dependent technical element,pep
+postgres:17,postgres,org4711,involved participant,org4711
+rabbitmq:3.13,aas-rabbitmq,org4711,affected process,s3i_signup_process
+rabbitmq:3.13,aas-rabbitmq,org4711,affected process,s3i_store_authorization_submodel
+rabbitmq:3.13,aas-rabbitmq,org4711,data sent,access_token
+rabbitmq:3.13,aas-rabbitmq,org4711,data sent,hmi_identifier
+rabbitmq:3.13,aas-rabbitmq,org4711,data sent,person_thing_identity
+rabbitmq:3.13,aas-rabbitmq,org4711,data sent,signup_description
+rabbitmq:3.13,aas-rabbitmq,org4711,data sent,signup_email
+rabbitmq:3.13,aas-rabbitmq,org4711,data sent,signup_firstname
+rabbitmq:3.13,aas-rabbitmq,org4711,data sent,signup_lastname
+rabbitmq:3.13,aas-rabbitmq,org4711,data sent,signup_password
+rabbitmq:3.13,aas-rabbitmq,org4711,data sent,signup_username
+rabbitmq:3.13,aas-rabbitmq,org4711,data sent,thing_id
+rabbitmq:3.13,aas-rabbitmq,org4711,dependent technical element,aas-config-api
+rabbitmq:3.13,aas-rabbitmq,org4711,dependent technical element,manager-backend
+rabbitmq:3.13,aas-rabbitmq,org4711,dependent technical element,manager-frontend
+rabbitmq:3.13,aas-rabbitmq,org4711,involved participant,org4711
+registry.git.rwth-aachen.de/co2for-it/s3i/config_api:latest,aas-config-api,org4711,affected process,s3i_signup_process
+registry.git.rwth-aachen.de/co2for-it/s3i/config_api:latest,aas-config-api,org4711,affected process,s3i_store_authorization_submodel
+registry.git.rwth-aachen.de/co2for-it/s3i/config_api:latest,aas-config-api,org4711,data sent,access_token
+registry.git.rwth-aachen.de/co2for-it/s3i/config_api:latest,aas-config-api,org4711,data sent,hmi_identifier
+registry.git.rwth-aachen.de/co2for-it/s3i/config_api:latest,aas-config-api,org4711,data sent,person_thing_identity
+registry.git.rwth-aachen.de/co2for-it/s3i/config_api:latest,aas-config-api,org4711,data sent,signup_description
+registry.git.rwth-aachen.de/co2for-it/s3i/config_api:latest,aas-config-api,org4711,data sent,signup_email
+registry.git.rwth-aachen.de/co2for-it/s3i/config_api:latest,aas-config-api,org4711,data sent,signup_firstname
+registry.git.rwth-aachen.de/co2for-it/s3i/config_api:latest,aas-config-api,org4711,data sent,signup_lastname
+registry.git.rwth-aachen.de/co2for-it/s3i/config_api:latest,aas-config-api,org4711,data sent,signup_password
+registry.git.rwth-aachen.de/co2for-it/s3i/config_api:latest,aas-config-api,org4711,data sent,signup_username
+registry.git.rwth-aachen.de/co2for-it/s3i/config_api:latest,aas-config-api,org4711,data sent,thing_id
+registry.git.rwth-aachen.de/co2for-it/s3i/config_api:latest,aas-config-api,org4711,dependent technical element,manager-backend
+registry.git.rwth-aachen.de/co2for-it/s3i/config_api:latest,aas-config-api,org4711,dependent technical element,manager-frontend
+registry.git.rwth-aachen.de/co2for-it/s3i/config_api:latest,aas-config-api,org4711,involved participant,org4711
+registry.git.rwth-aachen.de/co2for-it/s3i/s3i-manager/backend:latest,manager-backend,org4711,dependent technical element,manager-frontend
+registry.git.rwth-aachen.de/co2for-it/s3i/s3i-server-sdk/keycloak-custom:26.4.7,aas-keycloak,org4711,affected process,s3i_authorize_message
+registry.git.rwth-aachen.de/co2for-it/s3i/s3i-server-sdk/keycloak-custom:26.4.7,aas-keycloak,org4711,affected process,s3i_signup_process
+registry.git.rwth-aachen.de/co2for-it/s3i/s3i-server-sdk/keycloak-custom:26.4.7,aas-keycloak,org4711,affected process,s3i_store_authorization_submodel
+registry.git.rwth-aachen.de/co2for-it/s3i/s3i-server-sdk/keycloak-custom:26.4.7,aas-keycloak,org4711,data sent,access_token
+registry.git.rwth-aachen.de/co2for-it/s3i/s3i-server-sdk/keycloak-custom:26.4.7,aas-keycloak,org4711,data sent,hmi_identifier
+registry.git.rwth-aachen.de/co2for-it/s3i/s3i-server-sdk/keycloak-custom:26.4.7,aas-keycloak,org4711,data sent,person_thing_identity
+registry.git.rwth-aachen.de/co2for-it/s3i/s3i-server-sdk/keycloak-custom:26.4.7,aas-keycloak,org4711,data sent,person_thing_secret
+registry.git.rwth-aachen.de/co2for-it/s3i/s3i-server-sdk/keycloak-custom:26.4.7,aas-keycloak,org4711,data sent,signup_description
+registry.git.rwth-aachen.de/co2for-it/s3i/s3i-server-sdk/keycloak-custom:26.4.7,aas-keycloak,org4711,data sent,signup_email
+registry.git.rwth-aachen.de/co2for-it/s3i/s3i-server-sdk/keycloak-custom:26.4.7,aas-keycloak,org4711,data sent,signup_firstname
+registry.git.rwth-aachen.de/co2for-it/s3i/s3i-server-sdk/keycloak-custom:26.4.7,aas-keycloak,org4711,data sent,signup_lastname
+registry.git.rwth-aachen.de/co2for-it/s3i/s3i-server-sdk/keycloak-custom:26.4.7,aas-keycloak,org4711,data sent,signup_password
+registry.git.rwth-aachen.de/co2for-it/s3i/s3i-server-sdk/keycloak-custom:26.4.7,aas-keycloak,org4711,data sent,signup_username
+registry.git.rwth-aachen.de/co2for-it/s3i/s3i-server-sdk/keycloak-custom:26.4.7,aas-keycloak,org4711,data sent,thing_id
+registry.git.rwth-aachen.de/co2for-it/s3i/s3i-server-sdk/keycloak-custom:26.4.7,aas-keycloak,org4711,dependent technical element,aas-config-api
+registry.git.rwth-aachen.de/co2for-it/s3i/s3i-server-sdk/keycloak-custom:26.4.7,aas-keycloak,org4711,dependent technical element,manager-backend
+registry.git.rwth-aachen.de/co2for-it/s3i/s3i-server-sdk/keycloak-custom:26.4.7,aas-keycloak,org4711,dependent technical element,manager-frontend
+registry.git.rwth-aachen.de/co2for-it/s3i/s3i-server-sdk/keycloak-custom:26.4.7,aas-keycloak,org4711,dependent technical element,pep
+registry.git.rwth-aachen.de/co2for-it/s3i/s3i-server-sdk/keycloak-custom:26.4.7,aas-keycloak,org4711,involved participant,org4711
+stain/jena-fuseki:latest,fuseki,org4711,affected process,s3i_authorize_message
+stain/jena-fuseki:latest,fuseki,org4711,affected process,s3i_signup_process
+stain/jena-fuseki:latest,fuseki,org4711,affected process,s3i_store_authorization_submodel
+stain/jena-fuseki:latest,fuseki,org4711,data sent,access_token
+stain/jena-fuseki:latest,fuseki,org4711,data sent,hmi_identifier
+stain/jena-fuseki:latest,fuseki,org4711,data sent,person_thing_identity
+stain/jena-fuseki:latest,fuseki,org4711,data sent,person_thing_secret
+stain/jena-fuseki:latest,fuseki,org4711,data sent,signup_description
+stain/jena-fuseki:latest,fuseki,org4711,data sent,signup_email
+stain/jena-fuseki:latest,fuseki,org4711,data sent,signup_firstname
+stain/jena-fuseki:latest,fuseki,org4711,data sent,signup_lastname
+stain/jena-fuseki:latest,fuseki,org4711,data sent,signup_password
+stain/jena-fuseki:latest,fuseki,org4711,data sent,signup_username
+stain/jena-fuseki:latest,fuseki,org4711,data sent,thing_id
+stain/jena-fuseki:latest,fuseki,org4711,dependent technical element,aas-config-api
+stain/jena-fuseki:latest,fuseki,org4711,dependent technical element,aas-keycloak
+stain/jena-fuseki:latest,fuseki,org4711,dependent technical element,manager-backend
+stain/jena-fuseki:latest,fuseki,org4711,dependent technical element,manager-frontend
+stain/jena-fuseki:latest,fuseki,org4711,dependent technical element,pep
+stain/jena-fuseki:latest,fuseki,org4711,involved participant,org4711

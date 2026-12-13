@@ -1,0 +1,8 @@
+O,T,P,dependent
+org4711,aas-config-api,s3i_signup_process,
+org4711,aas-config-api,s3i_store_authorization_submodel,
+org4711,aas-env,s3i_authorize_message,
+org4711,aas-env,s3i_store_authorization_submodel,
+org4711,aas-keycloak,s3i_authorize_message,
+org4711,aas-keycloak,s3i_signup_process,
+org4711,opa,s3i_authorize_message,
