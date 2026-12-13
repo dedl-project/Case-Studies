@@ -3,6 +3,8 @@
 This folder describes the Smart Systems Service Infrastructure (S³I), an IoT data ecosystem used in several research projects, as it is run by one organization.
 The description was modeled from the source code and the configuration of the S³I services.
 The organization is pseudonymized as Organization 4711, and the addresses are placeholders.
+The description reflects the main branches of the S³I services as of August 2026.
+A newer version under development links the default HMI with POST instead of PUT.
 
 | Layer | Content |
 |---|---|

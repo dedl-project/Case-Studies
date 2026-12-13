@@ -54,3 +54,4 @@ The Python scripts are licensed under the GNU LGPL 3.0 or later, see [COPYING](C
 If you use these descriptions, please cite DEDL-O: [doi:10.5281/zenodo.24052637](https://doi.org/10.5281/zenodo.24052637).
 
 Parts of the descriptions and of the code were developed with the assistance of Claude (Anthropic).
+The authors reviewed all of it and are responsible for the content.
