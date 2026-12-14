@@ -13,12 +13,12 @@
 | CQ9 | How does a service task authenticate when it calls endpoint EP: is authentication required, which scheme, and which data produced earlier carries the credential? | yes (11) | yes (24) |
 | CQ10 | Which technical elements does process P call, and which technical elements could send all of these calls, i.e. depend on each of them? | yes (12) | yes (19) |
 | CQ11 | Which participants does process P involve, i.e. operate a technical element that the process calls? | yes (7) | yes (10) |
-| CQ12 | Which processes are affected if technical element T changes or fails? | yes (55) | yes (93) |
+| CQ12 | Which processes are affected if technical element T changes? | yes (55) | yes (93) |
 | CQ13 | With which alternative results can process P end? | yes (10) | yes (9) |
 | CQ14 | On which data does gateway G decide, and which data is therefore needed although no task consumes it? | yes (1) | yes (1) |
 | CQ15 | Which media type and body structure does a request to endpoint EP need? | yes (26) | yes (79) |
 | CQ16 | Which fields of the response of endpoint EP are read into which data of the process? | yes (10) | yes (18) |
-| CQ17 | What does a new participant need to join ecosystem E: which processes it runs, which inputs it must provide itself, and which operators' endpoints it will call? | yes (18) | yes (27) |
+| CQ17 | What does a new participant need to join ecosystem E: which processes it runs, which inputs it must provide itself, and which endpoints it will call and who operates them? | yes (18) | yes (27) |
 | CQ18 | For each participant, which of its technical elements are called by processes, and which technical elements of other participants depend on them? | yes (7) | yes (10) |
 | CQ19 | Which endpoints and technical elements are not used by any process? | yes (15) | yes (10) |
 | CQ20 | Which parameter values must be transformed before sending, e.g. base64url-encoded? | yes (2) | yes (2) |
